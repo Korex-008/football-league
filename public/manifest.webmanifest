@@ -1,0 +1,71 @@
+{
+  "id": "/",
+  "name": "University Football League Platform",
+  "short_name": "UFL Portal",
+  "description": "Official configurable digital home for the University Football League — live scores, fixtures, standings, team profiles, player IDs, and competition media. Dedicated to the Mechatronics Department. Powered by Aurenix Technology.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#0B1120",
+  "background_color": "#0B1120",
+  "lang": "en",
+  "categories": ["sports", "education", "news"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Fixtures & Results",
+      "short_name": "Fixtures",
+      "url": "/fixtures",
+      "description": "View upcoming fixtures and recent match results",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "League Standings",
+      "short_name": "Standings",
+      "url": "/standings",
+      "description": "Inspect the automatically calculated league table",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Teams Directory",
+      "short_name": "Teams",
+      "url": "/teams",
+      "description": "Explore registered teams and squads",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Statistics Hub",
+      "short_name": "Stats",
+      "url": "/statistics",
+      "description": "Golden Boot, assists, clean sheets, and discipline",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
