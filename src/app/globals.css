@@ -4,7 +4,7 @@
 
 @theme inline {
   --font-sans: var(--font-body), "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), "Big Shoulders Display", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-display: var(--font-heading), "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
 
   /* Night-match palette: slate re-tinted toward deep pitch green-navy */
   --color-slate-50: #f4f7f6;
@@ -52,13 +52,13 @@ body {
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: var(--font-heading), "Big Shoulders Display", "Arial Narrow", ui-sans-serif, sans-serif;
+  font-family: var(--font-heading), "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
   letter-spacing: 0.005em;
 }
 
 .score-numeral {
-  font-family: var(--font-heading), "Big Shoulders Display", "Arial Narrow", sans-serif;
-  font-weight: 900;
+  font-family: var(--font-heading), "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 0.85;
   letter-spacing: -0.01em;

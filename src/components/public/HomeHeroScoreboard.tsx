@@ -125,7 +125,7 @@ export function HomeHeroScoreboard({
             </div>
 
             <div>
-              <h1 className="font-display text-6xl font-black uppercase leading-[0.88] text-white sm:text-7xl lg:text-8xl">
+              <h1 className="font-display text-6xl font-extrabold uppercase leading-[0.88] text-white sm:text-7xl lg:text-8xl">
                 {competitionName}
               </h1>
               <p className="mt-5 max-w-md text-base leading-relaxed text-slate-300">

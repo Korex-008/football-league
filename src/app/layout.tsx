@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Figtree, Big_Shoulders_Display, JetBrains_Mono } from "next/font/google";
+import { Figtree, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PwaProvider } from "@/components/pwa/PwaProvider";
 import { getBrandingSettings } from "@/lib/settings";
@@ -11,10 +11,10 @@ const figtree = Figtree({
   display: "swap",
 });
 
-const bigShoulders = Big_Shoulders_Display({
+const barlow = Barlow_Condensed({
   subsets: ["latin"],
   variable: "--font-heading",
-  weight: ["600", "700", "800", "900"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${figtree.variable} ${bigShoulders.variable} ${jetBrainsMono.variable}`}
+      className={`${figtree.variable} ${barlow.variable} ${jetBrainsMono.variable}`}
     >
       <head>
         <script
