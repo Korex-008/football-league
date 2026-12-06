@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Figtree, Big_Shoulders_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PwaProvider } from "@/components/pwa/PwaProvider";
 import { getBrandingSettings } from "@/lib/settings";
 
-const inter = Inter({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-body",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const bigShoulders = Big_Shoulders_Display({
   subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["500", "600", "700", "800"],
+  variable: "--font-heading",
+  weight: ["600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
+      className={`${figtree.variable} ${bigShoulders.variable} ${jetBrainsMono.variable}`}
     >
       <head>
         <script

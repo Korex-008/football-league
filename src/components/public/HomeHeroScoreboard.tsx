@@ -73,119 +73,122 @@ export function HomeHeroScoreboard({
     };
   }, [heroMatch?.id, isLive, lowData, isOnline]);
 
+  const isUpcoming =
+    heroMatch?.status === "scheduled" || heroMatch?.status === "postponed";
+
   return (
-    <section className="relative overflow-hidden bg-[#0B1120] text-white">
-      {/* Stadium atmospheric photo (omitted when user enables Low-Data Mode) */}
-      {!lowData && (
-        <img
-          src="/images/hero-stadium.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity"
-        />
-      )}
+    <section className="relative overflow-hidden bg-slate-950 text-white">
+      {/* Floodlit pitch, drawn in CSS/SVG so it never depends on a photo file */}
+      <div className="pitch-stripes pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
         style={{
           background:
-            "radial-gradient(ellipse at 70% 25%, rgba(16,185,129,0.22) 0%, rgba(11,17,32,0.88) 58%, rgba(7,11,20,0.98) 100%)",
+            "radial-gradient(60% 70% at 12% -10%, rgba(255,236,190,0.20) 0%, rgba(8,18,29,0) 60%), radial-gradient(55% 65% at 95% -5%, rgba(255,236,190,0.14) 0%, rgba(8,18,29,0) 60%), linear-gradient(180deg, rgba(15,89,56,0.55) 0%, rgba(8,18,29,0.96) 78%)",
         }}
       />
+      {!lowData && (
+        <svg
+          className="pointer-events-none absolute -right-24 top-1/2 hidden h-[135%] -translate-y-1/2 text-white/[0.07] lg:block"
+          viewBox="0 0 400 600"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          aria-hidden="true"
+        >
+          <rect x="20" y="20" width="360" height="560" rx="6" />
+          <line x1="20" y1="300" x2="380" y2="300" />
+          <circle cx="200" cy="300" r="62" />
+          <circle cx="200" cy="300" r="4" fill="currentColor" />
+          <rect x="100" y="20" width="200" height="90" />
+          <rect x="150" y="20" width="100" height="36" />
+          <rect x="100" y="490" width="200" height="90" />
+          <rect x="150" y="544" width="100" height="36" />
+        </svg>
+      )}
 
-      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          {/* Editorial Competition Overview */}
-          <div className="lg:col-span-6 space-y-5">
+      <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 lg:pb-16 lg:pt-14">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          {/* Competition headline */}
+          <div className="space-y-6 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1 text-xs font-semibold text-amber-200">
                 <Trophy className="h-3.5 w-3.5" />
                 {seasonName}
               </span>
               {showSampleBanner && (
-                <span className="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-amber-200">
-                  Demo Sample Records
+                <span className="inline-flex items-center rounded-full border border-slate-600 bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300">
+                  Demo records
                 </span>
               )}
             </div>
 
             <div>
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h1 className="font-display text-6xl font-black uppercase leading-[0.88] text-white sm:text-7xl lg:text-8xl">
                 {competitionName}
               </h1>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                {tagline}. Dedicated to the{" "}
-                <span className="font-semibold text-emerald-300">{departmentName}</span>.
+              <p className="mt-5 max-w-md text-base leading-relaxed text-slate-300">
+                {tagline}. Played for the{" "}
+                <span className="font-semibold text-white">{departmentName}</span>.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/fixtures"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-500"
+                className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-black/30 transition hover:bg-amber-200"
               >
-                Fixtures &amp; Results
+                See fixtures and results
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/standings"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-5 py-2.5 text-sm font-semibold text-slate-100 backdrop-blur transition hover:border-emerald-500/60 hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:border-white/40 hover:bg-white/10"
               >
-                League Table
+                League table
               </Link>
             </div>
 
-            {/* Clean KPI Strip */}
-            <div className="grid grid-cols-4 gap-3 border-t border-slate-800/90 pt-5 max-w-md">
-              <div>
-                <p className="font-mono text-xl font-extrabold text-white tabular-nums">{totalTeams}</p>
-                <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Teams</p>
-              </div>
-              <div>
-                <p className="font-mono text-xl font-extrabold text-white tabular-nums">{totalCompleted}</p>
-                <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Played</p>
-              </div>
-              <div>
-                <p className="font-mono text-xl font-extrabold text-emerald-400 tabular-nums">{totalGoals}</p>
-                <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Goals</p>
-              </div>
-              <div>
-                <p className="font-mono text-xl font-extrabold text-rose-400 tabular-nums">{liveCount}</p>
-                <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Live</p>
-              </div>
-            </div>
+            <dl className="flex max-w-md divide-x divide-white/10 border-t border-white/10 pt-5">
+              {[
+                { label: "Teams", value: totalTeams, tone: "text-white" },
+                { label: "Played", value: totalCompleted, tone: "text-white" },
+                { label: "Goals", value: totalGoals, tone: "text-amber-300" },
+                { label: "Live now", value: liveCount, tone: liveCount > 0 ? "text-rose-400" : "text-white" },
+              ].map((k, idx) => (
+                <div key={k.label} className={idx === 0 ? "pr-5" : "px-5"}>
+                  <dd className={`score-numeral text-4xl ${k.tone}`}>{k.value}</dd>
+                  <dt className="mt-1.5 text-xs text-slate-400">{k.label}</dt>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          {/* Broadcast Match Scoreboard Spotlight */}
+          {/* Scoreboard */}
           <div className="lg:col-span-6">
             {heroMatch ? (
-              <div className="rounded-3xl border border-slate-700/80 bg-slate-950/75 p-5 shadow-2xl backdrop-blur-md sm:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
-                  <div className="flex items-center gap-2 text-xs text-slate-300">
+              <div className="animate-board-in overflow-hidden rounded-2xl border border-white/15 bg-slate-950/80 shadow-2xl shadow-black/50 backdrop-blur-md">
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-white/[0.04] px-5 py-3">
+                  <div className="flex min-w-0 items-center gap-2 text-sm text-slate-300">
                     <span className="font-semibold text-white">{heroMatch.matchdayName}</span>
-                    <span className="text-slate-600">•</span>
-                    <span className="text-slate-400 truncate">
+                    <span className="truncate text-slate-400">
                       {heroMatch.competitionName?.replace(" (Sample)", "")}
                     </span>
                     {heroMatch.isSample && <SamplePill className="bg-slate-800 text-slate-300" />}
                   </div>
                   <div className="flex items-center gap-2">
                     {sseConnected && isLive && (
-                      <span
-                        title="Live SSE feed active"
-                        className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400"
-                      >
-                        <Radio className="h-3 w-3" /> SYNC
+                      <span title="Live updates connected" className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400">
+                        <Radio className="h-3 w-3" /> Live feed
                       </span>
                     )}
                     <MatchStatusBadge status={heroMatch.status} minute={heroMatch.minute} />
                   </div>
                 </div>
 
-                <div className="my-7 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6">
-                  <Link
-                    href={`/teams/${heroMatch.homeTeam.slug}`}
-                    className="group flex flex-col items-center text-center"
-                  >
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-8 sm:gap-6 sm:px-7">
+                  <Link href={`/teams/${heroMatch.homeTeam.slug}`} className="group flex flex-col items-center text-center">
                     <TeamBadge
                       name={heroMatch.homeTeam.name}
                       shortName={heroMatch.homeTeam.shortName}
@@ -195,39 +198,28 @@ export function HomeHeroScoreboard({
                       size="lg"
                       className="transition-transform group-hover:scale-105"
                     />
-                    <span className="mt-3 font-display text-sm font-bold text-white group-hover:text-emerald-400 sm:text-base line-clamp-2">
+                    <span className="mt-3 line-clamp-2 font-display text-xl font-bold leading-tight text-white group-hover:text-amber-200 sm:text-2xl">
                       {heroMatch.homeTeam.name.replace(" (Sample)", "")}
                     </span>
-                    <span className="mt-0.5 text-[10px] uppercase tracking-wider text-slate-400">
-                      Home
-                    </span>
+                    <span className="mt-1 text-xs text-slate-400">Home</span>
                   </Link>
 
-                  <div className="flex flex-col items-center">
-                    {heroMatch.status === "scheduled" || heroMatch.status === "postponed" ? (
-                      <div className="rounded-2xl border border-slate-700 bg-slate-900 px-5 py-3 text-center">
-                        <p className="font-mono text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
-                          {formatKickoffTime(heroMatch.kickoffAt)}
-                        </p>
-                        <p className="text-[10px] uppercase tracking-wider text-emerald-400">
-                          Kickoff
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 px-5 py-3 text-center shadow-inner">
-                        <p className="font-mono text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-5xl">
-                          {heroMatch.homeScore}
-                          <span className="mx-2 text-slate-600">:</span>
-                          {heroMatch.awayScore}
-                        </p>
-                      </div>
-                    )}
-                  </div>
+                  {isUpcoming ? (
+                    <div className="text-center">
+                      <p className="score-numeral text-5xl text-white sm:text-6xl">
+                        {formatKickoffTime(heroMatch.kickoffAt)}
+                      </p>
+                      <p className="mt-2 text-xs font-medium text-amber-300">Kick-off</p>
+                    </div>
+                  ) : (
+                    <p className="score-numeral flex items-center gap-3 text-7xl text-white sm:gap-4 sm:text-8xl">
+                      <span>{heroMatch.homeScore}</span>
+                      <span className="h-14 w-px bg-white/20 sm:h-20" aria-hidden="true" />
+                      <span>{heroMatch.awayScore}</span>
+                    </p>
+                  )}
 
-                  <Link
-                    href={`/teams/${heroMatch.awayTeam.slug}`}
-                    className="group flex flex-col items-center text-center"
-                  >
+                  <Link href={`/teams/${heroMatch.awayTeam.slug}`} className="group flex flex-col items-center text-center">
                     <TeamBadge
                       name={heroMatch.awayTeam.name}
                       shortName={heroMatch.awayTeam.shortName}
@@ -237,40 +229,38 @@ export function HomeHeroScoreboard({
                       size="lg"
                       className="transition-transform group-hover:scale-105"
                     />
-                    <span className="mt-3 font-display text-sm font-bold text-white group-hover:text-emerald-400 sm:text-base line-clamp-2">
+                    <span className="mt-3 line-clamp-2 font-display text-xl font-bold leading-tight text-white group-hover:text-amber-200 sm:text-2xl">
                       {heroMatch.awayTeam.name.replace(" (Sample)", "")}
                     </span>
-                    <span className="mt-0.5 text-[10px] uppercase tracking-wider text-slate-400">
-                      Away
-                    </span>
+                    <span className="mt-1 text-xs text-slate-400">Away</span>
                   </Link>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4 text-xs text-slate-400">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-3.5 text-sm text-slate-300">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-4 w-4 text-amber-300" />
                       {heroMatch.venueName.replace(" (Sample)", "")}
                     </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-emerald-400" />
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-4 w-4 text-amber-300" />
                       {formatMatchDate(heroMatch.kickoffAt)}
                     </span>
                   </div>
                   <Link
                     href={`/matches/${heroMatch.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600/20 px-3 py-1.5 font-semibold text-emerald-300 ring-1 ring-emerald-500/40 transition hover:bg-emerald-600 hover:text-white"
+                    className="inline-flex items-center gap-1.5 font-semibold text-amber-200 transition hover:text-white"
                   >
-                    Open Match Centre <ArrowRight className="h-3.5 w-3.5" />
+                    Match centre <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
             ) : (
-              <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8 text-center">
-                <Trophy className="mx-auto h-10 w-10 text-emerald-400" />
-                <p className="mt-3 font-display text-lg font-bold">Season Fixtures Ready</p>
-                <p className="mt-1 text-xs text-slate-400">
-                  Upcoming fixtures and live scoreboards will appear here once scheduled.
+              <div className="animate-board-in rounded-2xl border border-white/15 bg-slate-950/70 p-10 text-center backdrop-blur-md">
+                <Trophy className="mx-auto h-10 w-10 text-amber-300" />
+                <p className="mt-4 font-display text-3xl font-bold">First whistle soon</p>
+                <p className="mx-auto mt-2 max-w-xs text-sm text-slate-400">
+                  Scheduled matches and live scores will show up on this board.
                 </p>
               </div>
             )}
