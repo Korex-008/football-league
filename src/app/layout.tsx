@@ -78,7 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               (function() {
                 try {
                   var saved = localStorage.getItem('ufl_theme');
-                  if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                  if (saved !== 'light') {
                     document.documentElement.classList.add('dark');
                   }
                 } catch (e) {}
@@ -87,7 +87,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-emerald-500/20 selection:text-emerald-900 dark:bg-[#070B14] dark:text-slate-100 dark:selection:text-emerald-200">
+      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-emerald-500/20 selection:text-emerald-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:text-emerald-200">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"

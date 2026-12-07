@@ -40,7 +40,7 @@ export default async function NewsDetailPage({
           {article.isSample && <SamplePill />}
         </div>
 
-        <h1 className="mt-4 font-display text-2xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] text-slate-900 dark:text-white sm:text-6xl">
           {article.title}
         </h1>
 
@@ -107,7 +107,7 @@ export default async function NewsDetailPage({
               </div>
               <Link
                 href={`/matches/${article.matchId}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1120] px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
               >
                 Open Match Centre <ArrowRight className="h-3.5 w-3.5" />
               </Link>

@@ -116,7 +116,7 @@ export function QrCodeButton({
             <a
               href={qrSrc}
               download={`qr-${path.replace(/[^a-zA-Z0-9]+/g, "-")}.svg`}
-              className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0B1120] px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+              className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
             >
               <Download className="h-3.5 w-3.5" />
               Download SVG

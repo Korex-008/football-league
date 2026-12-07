@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { newsArticles, mediaAssets } from "@/db/schema";
 import { eq, desc, and } from "drizzle-orm";
 import { Megaphone, Newspaper, Camera, PlayCircle } from "lucide-react";
+import { PageHero } from "@/components/layout/PageHero";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { SamplePill } from "@/components/ui/StatusBadge";
 import { getPublicAnnouncements } from "@/lib/public-queries";
@@ -63,19 +64,11 @@ export default async function NewsPage({
 
   return (
     <PublicShell>
-      <div className="border-b border-slate-200 bg-[#0B1120] py-8 text-white dark:border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-            Competition Editorial Desk
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
-            News, Reports &amp; Media
-          </h1>
-          <p className="mt-1.5 text-xs text-slate-300 sm:text-sm">
-            Match previews, post-match reports, official notices, interviews, and approved photography.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow={<>Competition Editorial Desk</>}
+        title={<>News, Reports &amp; Media</>}
+        sub={<>Match previews, post-match reports, official notices, interviews, and approved photography.</>}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {/* Category Filter Tabs */}
@@ -87,7 +80,7 @@ export default async function NewsPage({
                 href={c.id === "all" ? "/news" : `/news?category=${c.id}`}
                 className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                   activeCat === c.id
-                    ? "bg-[#0B1120] text-white dark:bg-emerald-600"
+                    ? "bg-slate-950 text-white dark:bg-emerald-600"
                     : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
                 }`}
               >

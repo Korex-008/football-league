@@ -175,7 +175,7 @@ export default async function PlayerProfilePage({
                   <WorkflowBadge status={player.registrationStatus} />
                   {player.isSample && <SamplePill className="bg-white/15 text-white" />}
                 </div>
-                <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">
+                <h1 className="mt-2 font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-7xl">
                   {player.fullName}
                 </h1>
                 {currentMem && (

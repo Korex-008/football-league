@@ -49,81 +49,97 @@ export function MatchCard({ match }: { match: MatchCardItem }) {
   return (
     <Link
       href={`/matches/${match.id}`}
-      className={`group block rounded-2xl border bg-white p-4 transition-all hover:shadow-md dark:bg-slate-900 ${
+      className={`group relative block overflow-hidden rounded-2xl border bg-white transition-all hover:-translate-y-0.5 hover:shadow-xl dark:bg-slate-900/70 ${
         isLive
-          ? "border-rose-500/40 ring-1 ring-rose-500/20 hover:border-rose-500"
-          : "border-slate-200 hover:border-emerald-500/60 dark:border-slate-800 dark:hover:border-emerald-500/50"
+          ? "border-rose-500/50 ring-1 ring-rose-500/30"
+          : "border-slate-200 hover:border-amber-300/70 dark:border-white/10"
       }`}
     >
-      <div className="mb-3 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-        <div className="flex min-w-0 items-center gap-1.5 truncate">
-          <span className="font-semibold text-slate-700 dark:text-slate-300 truncate">
-            {match.matchdayName}
-          </span>
+      {/* Team colour edges: home on the left, away on the right */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-y-0 left-0 w-1"
+        style={{ backgroundColor: match.homeTeam.primaryColor }}
+      />
+      <span
+        aria-hidden="true"
+        className="absolute inset-y-0 right-0 w-1"
+        style={{ backgroundColor: match.awayTeam.primaryColor }}
+      />
+
+      <div className="flex items-center justify-between gap-2 px-5 pt-4 text-xs text-slate-500 dark:text-slate-400">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="truncate font-semibold text-slate-700 dark:text-slate-200">{match.matchdayName}</span>
           {match.isSample && <SamplePill />}
         </div>
         <MatchStatusBadge status={match.status} minute={match.minute} compact />
       </div>
 
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-        {/* Home */}
-        <div className="flex min-w-0 items-center justify-end gap-2.5 text-right">
-          <span className="truncate font-display text-xs font-bold text-slate-900 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400 sm:text-sm">
-            {match.homeTeam.name.replace(" (Sample)", "")}
-          </span>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-5 py-4">
+        <div className="flex min-w-0 flex-col items-center gap-2 text-center">
           <TeamBadge
             name={match.homeTeam.name}
             shortName={match.homeTeam.shortName}
             logoUrl={match.homeTeam.logoUrl}
             primaryColor={match.homeTeam.primaryColor}
             secondaryColor={match.homeTeam.secondaryColor}
-            size="sm"
+            size="md"
           />
+          <span className="w-full truncate font-display text-lg font-bold uppercase leading-none text-slate-900 dark:text-white">
+            {match.homeTeam.name.replace(" (Sample)", "")}
+          </span>
         </div>
 
-        {/* Score / Kickoff Time */}
-        <div className="flex flex-col items-center justify-center rounded-xl bg-slate-100 px-3 py-1.5 dark:bg-slate-800/90 min-w-[70px]">
+        <div className="flex min-w-[84px] flex-col items-center justify-center text-center">
           {showScore ? (
             <>
-              <span className="font-mono text-base font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">
-                {match.homeScore} - {match.awayScore}
+              <span
+                className={`score-numeral text-5xl ${
+                  isLive ? "text-rose-500 dark:text-rose-400" : "text-slate-900 dark:text-white"
+                }`}
+              >
+                {match.homeScore}
+                <span className="mx-1.5 text-slate-300 dark:text-white/25">-</span>
+                {match.awayScore}
               </span>
               {match.homePenaltyScore != null && match.awayPenaltyScore != null && (
-                <span className="font-mono text-[9px] font-semibold text-slate-500 dark:text-slate-400">
-                  ({match.homePenaltyScore}-{match.awayPenaltyScore} pen)
+                <span className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  ({match.homePenaltyScore}-{match.awayPenaltyScore} pens)
                 </span>
               )}
             </>
           ) : (
-            <span className="font-mono text-sm font-bold text-slate-800 dark:text-slate-100 tabular-nums">
-              {formatKickoffTime(match.kickoffAt)}
-            </span>
+            <>
+              <span className="score-numeral text-4xl text-slate-900 dark:text-white">
+                {formatKickoffTime(match.kickoffAt)}
+              </span>
+              <span className="mt-1 text-[11px] font-medium text-amber-600 dark:text-amber-300">Kick-off</span>
+            </>
           )}
         </div>
 
-        {/* Away */}
-        <div className="flex min-w-0 items-center justify-start gap-2.5 text-left">
+        <div className="flex min-w-0 flex-col items-center gap-2 text-center">
           <TeamBadge
             name={match.awayTeam.name}
             shortName={match.awayTeam.shortName}
             logoUrl={match.awayTeam.logoUrl}
             primaryColor={match.awayTeam.primaryColor}
             secondaryColor={match.awayTeam.secondaryColor}
-            size="sm"
+            size="md"
           />
-          <span className="truncate font-display text-xs font-bold text-slate-900 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400 sm:text-sm">
+          <span className="w-full truncate font-display text-lg font-bold uppercase leading-none text-slate-900 dark:text-white">
             {match.awayTeam.name.replace(" (Sample)", "")}
           </span>
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
-        <span className="inline-flex items-center gap-1 truncate">
-          <MapPin className="h-3 w-3 shrink-0" />
+      <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-5 py-2.5 text-xs text-slate-500 dark:border-white/5 dark:bg-white/[0.03] dark:text-slate-400">
+        <span className="inline-flex min-w-0 items-center gap-1.5">
+          <MapPin className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate">{match.venueName.replace(" (Sample)", "")}</span>
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1 font-mono">
-          <Calendar className="h-3 w-3" />
+        <span className="inline-flex shrink-0 items-center gap-1.5">
+          <Calendar className="h-3.5 w-3.5" />
           {formatShortDate(match.kickoffAt)}
         </span>
       </div>

@@ -124,7 +124,7 @@ export function NewsroomPortalClient() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl bg-[#0B1120] p-5 text-white">
+      <div className="rounded-2xl bg-slate-950 p-5 text-white">
         <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">
           Public Relations &amp; Media Office
         </p>
@@ -311,7 +311,7 @@ export function NewsroomPortalClient() {
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#0B1120] px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600"
+              className="w-full rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600"
             >
               Publish Announcement
             </button>

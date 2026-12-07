@@ -502,7 +502,7 @@ export function CoachPortalClient() {
               onClick={() => setTab(t.id as typeof tab)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                 tab === t.id
-                  ? "bg-[#0B1120] text-white dark:bg-emerald-600"
+                  ? "bg-slate-950 text-white dark:bg-emerald-600"
                   : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
               }`}
             >
@@ -1069,7 +1069,7 @@ export function CoachPortalClient() {
             />
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#0B1120] px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600"
+              className="w-full rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600"
             >
               Submit Transfer Request
             </button>

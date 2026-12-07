@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { seasons, competitions, teams } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
 import { Trophy, Award, Calendar } from "lucide-react";
+import { PageHero } from "@/components/layout/PageHero";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { TeamBadge } from "@/components/ui/TeamBadge";
 import { SamplePill } from "@/components/ui/StatusBadge";
@@ -56,19 +57,11 @@ export default async function ArchivesPage({
 
   return (
     <PublicShell>
-      <div className="border-b border-slate-200 bg-[#0B1120] py-8 text-white dark:border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-            Historical Competition Records
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
-            Season Archives &amp; Past Winners
-          </h1>
-          <p className="mt-1.5 text-xs text-slate-300 sm:text-sm">
-            Preserved champions, historical standings tables, archived match results, and career statistics.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow={<>Historical Competition Records</>}
+        title={<>Season Archives &amp; Past Winners</>}
+        sub={<>Preserved champions, historical standings tables, archived match results, and career statistics.</>}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
         {/* Season Switcher */}
@@ -79,7 +72,7 @@ export default async function ArchivesPage({
               href={`/archives?season=${s.slug}`}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
                 selected?.id === s.id
-                  ? "bg-[#0B1120] text-white dark:bg-emerald-600"
+                  ? "bg-slate-950 text-white dark:bg-emerald-600"
                   : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
               }`}
             >
@@ -95,7 +88,7 @@ export default async function ArchivesPage({
         {selected && (
           <>
             {/* Champion & Season Summary Card */}
-            <div className="rounded-3xl border border-amber-300/60 bg-gradient-to-r from-[#0B1120] via-slate-900 to-amber-950/60 p-6 text-white shadow-lg sm:p-8">
+            <div className="rounded-3xl border border-amber-300/60 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/60 p-6 text-white shadow-lg sm:p-8">
               <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex items-center gap-2">

@@ -135,7 +135,7 @@ export function SupportersClient({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-emerald-500/30 bg-[#0B1120] p-5 text-white">
+        <div className="rounded-2xl border border-emerald-500/30 bg-slate-950 p-5 text-white">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
               Install App (PWA)

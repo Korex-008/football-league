@@ -2,6 +2,7 @@ import React from "react";
 import { db } from "@/db";
 import { teams } from "@/db/schema";
 import { eq, asc } from "drizzle-orm";
+import { PageHero } from "@/components/layout/PageHero";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { SupportersClient } from "@/components/public/SupportersClient";
 import { getBrandingSettings } from "@/lib/settings";
@@ -28,19 +29,11 @@ export default async function SupportersPage() {
 
   return (
     <PublicShell>
-      <div className="border-b border-slate-200 bg-[#0B1120] py-8 text-white dark:border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-            Fan Experience &amp; Offline Tools
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
-            Supporter Hub
-          </h1>
-          <p className="mt-1.5 text-xs text-slate-300 sm:text-sm">
-            Pick your favourite team, manage match reminders, download tables, and sync queued offline polls.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow={<>Fan Experience &amp; Offline Tools</>}
+        title={<>Supporter Hub</>}
+        sub={<>Pick your favourite team, manage match reminders, download tables, and sync queued offline polls.</>}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <SupportersClient

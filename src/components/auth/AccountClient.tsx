@@ -125,7 +125,7 @@ export function AccountClient({ user }: { user: AuthUser }) {
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-[#0B1120] px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600"
+            className="rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600"
           >
             Save Profile
           </button>

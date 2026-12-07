@@ -1,4 +1,5 @@
 import React from "react";
+import { PageHero } from "@/components/layout/PageHero";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { StandingsClient } from "@/components/public/StandingsClient";
 import { getBrandingSettings } from "@/lib/settings";
@@ -56,19 +57,11 @@ export default async function StandingsPage() {
 
   return (
     <PublicShell>
-      <div className="border-b border-slate-200 bg-[#0B1120] py-8 text-white dark:border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-            {ctx.activeSeason?.name ?? "Season Table"}
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
-            League Standings &amp; Brackets
-          </h1>
-          <p className="mt-1.5 text-xs text-slate-300 sm:text-sm">
-            Automatically calculated inside PostgreSQL transactions using configurable scoring and tie-break rules.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow={<>{ctx.activeSeason?.name ?? "Season Table"}</>}
+        title={<>League Standings &amp; Brackets</>}
+        sub={<>Automatically calculated inside PostgreSQL transactions using configurable scoring and tie-break rules.</>}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <StandingsClient bundles={bundles} brandingName={branding.competitionName} />

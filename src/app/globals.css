@@ -123,7 +123,7 @@ h1, h2, h3, h4, .font-display {
 
 /* Accessible focus outlines */
 :focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid #fcd34d;
   outline-offset: 2px;
 }
 
@@ -135,4 +135,35 @@ h1, h2, h3, h4, .font-display {
     background: #ffffff !important;
     color: #000000 !important;
   }
+}
+
+/* ---------- Site-wide polish ---------- */
+
+/* Small tracked-uppercase labels read as dated; show them as normal sentence-case labels */
+.uppercase.tracking-wider,
+.uppercase.tracking-widest,
+.uppercase.tracking-wide {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: #fcd34d;
+  color: #08121d;
+}
+
+/* Cinematic page backdrop in dark mode */
+.dark body {
+  background-image:
+    radial-gradient(70% 40% at 50% -10%, rgba(21, 138, 82, 0.16) 0%, rgba(8, 18, 29, 0) 70%);
+  background-attachment: fixed;
+}
+
+/* Smooth, consistent card motion */
+a, button { -webkit-tap-highlight-color: transparent; }
+.rounded-2xl { transition-property: transform, box-shadow, border-color, background-color; transition-duration: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-board-in { animation: none; }
+  .rounded-2xl { transition: none; }
 }

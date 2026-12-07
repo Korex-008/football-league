@@ -273,7 +273,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
       {waitingWorker && (
         <div
           role="alert"
-          className="no-print fixed bottom-4 right-4 z-[80] flex max-w-sm items-center gap-3 rounded-xl border border-emerald-500/40 bg-[#0B1120] p-3.5 text-white shadow-2xl"
+          className="no-print fixed bottom-4 right-4 z-[80] flex max-w-sm items-center gap-3 rounded-xl border border-emerald-500/40 bg-slate-950 p-3.5 text-white shadow-2xl"
         >
           <RefreshCw className="h-5 w-5 shrink-0 text-emerald-400" />
           <div className="min-w-0 flex-1 text-xs">
@@ -294,7 +294,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
       {syncToast && (
         <div
           role="status"
-          className="no-print fixed bottom-4 left-4 z-[80] flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-[#0B1120] px-4 py-2.5 text-xs font-medium text-white shadow-xl"
+          className="no-print fixed bottom-4 left-4 z-[80] flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-slate-950 px-4 py-2.5 text-xs font-medium text-white shadow-xl"
         >
           <CheckCircle2 className="h-4 w-4 text-emerald-400" />
           <span>{syncToast}</span>

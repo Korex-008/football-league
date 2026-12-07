@@ -14,7 +14,7 @@ import {
  */
 export function PublicFooter({ branding }: { branding: BrandingSettings }) {
   return (
-    <footer className="no-print mt-16 border-t border-slate-800 bg-[#0B1120] text-slate-300">
+    <footer className="no-print mt-20 border-t border-white/10 bg-slate-950 text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -23,21 +23,21 @@ export function PublicFooter({ branding }: { branding: BrandingSettings }) {
                 <img
                   src={branding.logoUrl}
                   alt={branding.competitionName}
-                  className="h-10 w-10 rounded-xl bg-white p-0.5 object-contain"
+                  className="h-11 w-11 rounded-xl bg-white p-1 object-contain"
                 />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/40">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950">
                   <Shield className="h-5 w-5" />
                 </div>
               )}
               <div>
-                <p className="font-display text-base font-extrabold text-white">
+                <p className="font-display text-3xl font-extrabold uppercase leading-none text-white">
                   {branding.competitionName}
                 </p>
-                <p className="text-xs text-slate-400">{branding.institutionName}</p>
+                <p className="mt-1 text-xs text-slate-400">{branding.institutionName}</p>
               </div>
             </div>
-            <p className="mt-4 max-w-md text-xs leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
               {branding.tagline}. Designed as an installable, low-data Progressive Web App supporting
               verified digital player IDs, automatic standings, and live match updates across campus.
             </p>
@@ -50,27 +50,27 @@ export function PublicFooter({ branding }: { branding: BrandingSettings }) {
           </div>
 
           <div>
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="font-display text-xl font-bold uppercase text-white">
               Competition
             </h3>
-            <ul className="mt-3 space-y-2 text-xs">
+            <ul className="mt-3 space-y-2.5 text-sm">
               <li>
-                <Link href="/fixtures" className="text-slate-400 hover:text-emerald-400 transition-colors">
+                <Link href="/fixtures" className="text-slate-400 hover:text-amber-200 transition-colors">
                   Fixtures &amp; Results
                 </Link>
               </li>
               <li>
-                <Link href="/standings" className="text-slate-400 hover:text-emerald-400 transition-colors">
+                <Link href="/standings" className="text-slate-400 hover:text-amber-200 transition-colors">
                   League Standings
                 </Link>
               </li>
               <li>
-                <Link href="/teams" className="text-slate-400 hover:text-emerald-400 transition-colors">
+                <Link href="/teams" className="text-slate-400 hover:text-amber-200 transition-colors">
                   Registered Teams
                 </Link>
               </li>
               <li>
-                <Link href="/statistics" className="text-slate-400 hover:text-emerald-400 transition-colors">
+                <Link href="/statistics" className="text-slate-400 hover:text-amber-200 transition-colors">
                   Leaderboards &amp; Stats
                 </Link>
               </li>
@@ -78,27 +78,27 @@ export function PublicFooter({ branding }: { branding: BrandingSettings }) {
           </div>
 
           <div>
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="font-display text-xl font-bold uppercase text-white">
               Media &amp; Fans
             </h3>
-            <ul className="mt-3 space-y-2 text-xs">
+            <ul className="mt-3 space-y-2.5 text-sm">
               <li>
-                <Link href="/news" className="text-slate-400 hover:text-emerald-400 transition-colors">
+                <Link href="/news" className="text-slate-400 hover:text-amber-200 transition-colors">
                   News &amp; Announcements
                 </Link>
               </li>
               <li>
-                <Link href="/archives" className="text-slate-400 hover:text-emerald-400 transition-colors">
+                <Link href="/archives" className="text-slate-400 hover:text-amber-200 transition-colors">
                   Season Archives
                 </Link>
               </li>
               <li>
-                <Link href="/supporters" className="text-slate-400 hover:text-emerald-400 transition-colors">
+                <Link href="/supporters" className="text-slate-400 hover:text-amber-200 transition-colors">
                   Supporter Hub &amp; Reminders
                 </Link>
               </li>
               <li>
-                <Link href="/offline" className="text-slate-400 hover:text-emerald-400 transition-colors">
+                <Link href="/offline" className="text-slate-400 hover:text-amber-200 transition-colors">
                   Offline &amp; Cached Access
                 </Link>
               </li>
@@ -109,14 +109,14 @@ export function PublicFooter({ branding }: { branding: BrandingSettings }) {
         {/* Exact Mandatory Branding Statements */}
         <div className="mt-10 flex flex-col gap-3 border-t border-slate-800/90 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-white">
-            <span className="text-emerald-400">{REQUIRED_FOOTER_DEDICATION}</span>
+            <span className="text-amber-300">{REQUIRED_FOOTER_DEDICATION}</span>
             <span className="hidden text-slate-600 sm:inline" aria-hidden="true">
               •
             </span>
             <span>{REQUIRED_FOOTER_POWERED_BY}</span>
           </div>
           <p className="text-[11px] text-slate-500">
-            © {new Date().getFullYear()} {branding.competitionName}. Configurable official identity.
+            © {new Date().getFullYear()} {branding.competitionName}. All rights reserved.
           </p>
         </div>
       </div>

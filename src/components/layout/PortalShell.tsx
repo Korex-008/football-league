@@ -95,19 +95,19 @@ export function PortalShell({
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] dark:bg-[#070B14]">
-      <header className="no-print sticky top-0 z-50 border-b border-slate-800 bg-[#0B1120] text-white">
+    <div className="flex min-h-screen flex-col bg-[#F4F7F6] dark:bg-slate-950">
+      <header className="no-print sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 text-white backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/40">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950">
               <Shield className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="truncate font-display text-sm font-extrabold tracking-tight sm:text-base">
+                <span className="truncate font-display text-xl font-extrabold uppercase leading-none sm:text-2xl">
                   {portalTitle}
                 </span>
-                <span className="hidden rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-500/30 sm:inline-flex">
+                <span className="hidden rounded-full bg-amber-300/15 px-2.5 py-0.5 text-xs font-semibold text-amber-200 ring-1 ring-amber-300/30 sm:inline-flex">
                   {portalBadge}
                 </span>
               </div>
@@ -222,7 +222,7 @@ export function PortalShell({
         {children}
       </main>
 
-      <footer className="no-print border-t border-slate-200 bg-white px-4 py-4 text-center text-[11px] text-slate-500 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-400">
+      <footer className="no-print border-t border-slate-200 bg-white px-4 py-4 text-center text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
         Private Authenticated Portal (Cache-Control: no-store) • {REQUIRED_FOOTER_DEDICATION} •{" "}
         {REQUIRED_FOOTER_POWERED_BY}
       </footer>

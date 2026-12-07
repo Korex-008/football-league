@@ -1,4 +1,5 @@
 import React from "react";
+import { PageHero } from "@/components/layout/PageHero";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { StatisticsClient, type StatBundle } from "@/components/public/StatisticsClient";
 import { getBrandingSettings } from "@/lib/settings";
@@ -40,19 +41,11 @@ export default async function StatisticsPage() {
 
   return (
     <PublicShell>
-      <div className="border-b border-slate-200 bg-[#0B1120] py-8 text-white dark:border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-            Verified Performance Data
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
-            Statistics &amp; Leaderboards
-          </h1>
-          <p className="mt-1.5 text-xs text-slate-300 sm:text-sm">
-            Golden Boot, assist leaders, clean sheets, appearances, discipline, and team analytics across seasons.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow={<>Verified Performance Data</>}
+        title={<>Statistics &amp; Leaderboards</>}
+        sub={<>Golden Boot, assist leaders, clean sheets, appearances, discipline, and team analytics across seasons.</>}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <StatisticsClient bundles={bundles} brandingName={branding.competitionName} />

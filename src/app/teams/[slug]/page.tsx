@@ -145,7 +145,7 @@ export default async function TeamProfilePage({
                   )}
                   {team.isSample && <SamplePill className="bg-white/15 text-white" />}
                 </div>
-                <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-4xl">
+                <h1 className="mt-2 font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-7xl">
                   {team.name.replace(" (Sample)", "")}
                 </h1>
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-200/90">
@@ -243,11 +243,11 @@ export default async function TeamProfilePage({
             <dl className="mt-3 space-y-2 text-xs">
               <div className="flex justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
                 <dt className="text-slate-500">Head Coach</dt>
-                <dd className="font-semibold text-slate-900 dark:text-white">{team.coachName || "Configurable"}</dd>
+                <dd className="font-semibold text-slate-900 dark:text-white">{team.coachName || "To be announced"}</dd>
               </div>
               <div className="flex justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
                 <dt className="text-slate-500">Team Manager</dt>
-                <dd className="font-semibold text-slate-900 dark:text-white">{team.managerName || "Configurable"}</dd>
+                <dd className="font-semibold text-slate-900 dark:text-white">{team.managerName || "To be announced"}</dd>
               </div>
             </dl>
             {team.bio && (

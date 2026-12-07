@@ -3,6 +3,7 @@ import Link from "next/link";
 import { db } from "@/db";
 import { teams, teamMemberships } from "@/db/schema";
 import { eq, asc, sql } from "drizzle-orm";
+import { PageHero } from "@/components/layout/PageHero";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { TeamBadge } from "@/components/ui/TeamBadge";
 import { FormPills, SamplePill } from "@/components/ui/StatusBadge";
@@ -40,19 +41,11 @@ export default async function TeamsPage() {
 
   return (
     <PublicShell>
-      <div className="border-b border-slate-200 bg-[#0B1120] py-8 text-white dark:border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-            {ctx.activeSeason?.name ?? "Registered Clubs"}
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
-            Registered Teams
-          </h1>
-          <p className="mt-1.5 text-xs text-slate-300 sm:text-sm">
-            Explore team colours, badges, coaches, squad rosters, standings positions, and QR profiles.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow={<>{ctx.activeSeason?.name ?? "Registered Clubs"}</>}
+        title={<>Registered Teams</>}
+        sub={<>Explore team colours, badges, coaches, squad rosters, standings positions, and QR profiles.</>}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

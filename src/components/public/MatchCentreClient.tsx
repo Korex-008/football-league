@@ -197,7 +197,7 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
   return (
     <div>
       {/* Broadcast Scoreboard Header */}
-      <section className="relative overflow-hidden bg-[#0B1120] text-white">
+      <section className="relative overflow-hidden bg-slate-950 text-white">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -400,7 +400,7 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
                 onClick={() => setTab(t.id as typeof tab)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   tab === t.id
-                    ? "bg-[#0B1120] text-white dark:bg-emerald-600"
+                    ? "bg-slate-950 text-white dark:bg-emerald-600"
                     : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                 }`}
               >

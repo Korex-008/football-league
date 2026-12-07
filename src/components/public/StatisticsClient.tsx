@@ -251,7 +251,7 @@ export function StatisticsClient({
               onClick={() => setTab(item.id as typeof tab)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                 tab === item.id
-                  ? "bg-[#0B1120] text-white dark:bg-emerald-600"
+                  ? "bg-slate-950 text-white dark:bg-emerald-600"
                   : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
               }`}
             >

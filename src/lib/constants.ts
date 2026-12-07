@@ -183,9 +183,9 @@ export const TIE_BREAK_LABELS: Record<string, string> = {
 export const DEFAULT_BRANDING = {
   competitionName: "University Football League",
   shortName: "UFL",
-  institutionName: "University Sports Authority (Configurable)",
+  institutionName: "University Sports Authority",
   departmentName: "Mechatronics Department",
-  tagline: "Official Configurable University Football Competition Platform",
+  tagline: "Live scores, tables and fan polls",
   primaryColor: "#059669",
   accentColor: "#10B981",
   logoUrl: "",

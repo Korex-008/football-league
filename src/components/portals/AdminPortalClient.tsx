@@ -294,7 +294,7 @@ export function AdminPortalClient() {
                 onClick={() => setTab(item.id)}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
                   tab === item.id
-                    ? "bg-[#0B1120] text-white dark:bg-emerald-600"
+                    ? "bg-slate-950 text-white dark:bg-emerald-600"
                     : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                 }`}
               >
@@ -422,7 +422,7 @@ export function AdminPortalClient() {
               <div className="flex flex-wrap gap-2">
                 <Link
                   href="/newsroom"
-                  className="rounded-xl bg-[#0B1120] px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600"
+                  className="rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600"
                 >
                   Open Newsroom Portal →
                 </Link>
@@ -954,7 +954,7 @@ export function AdminPortalClient() {
                             await load();
                           }
                         }}
-                        className="rounded-lg bg-[#0B1120] px-3 py-1.5 text-xs font-bold text-white dark:bg-emerald-600"
+                        className="rounded-lg bg-slate-950 px-3 py-1.5 text-xs font-bold text-white dark:bg-emerald-600"
                       >
                         + Add Event
                       </button>
@@ -1080,7 +1080,7 @@ export function AdminPortalClient() {
               </div>
               <input type="datetime-local" required value={fKickoff} onChange={(e) => setFKickoff(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-950" />
               <input placeholder="Referee Name (optional)" value={fRef} onChange={(e) => setFRef(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950" />
-              <button type="submit" className="w-full rounded-xl bg-[#0B1120] px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600">
+              <button type="submit" className="w-full rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600">
                 Create Fixture &amp; Notify Coaches
               </button>
             </form>
@@ -1433,7 +1433,7 @@ export function AdminPortalClient() {
                 <input type="date" value={sStart} onChange={(e) => setSStart(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950" />
                 <input type="date" value={sEnd} onChange={(e) => setSEnd(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950" />
               </div>
-              <button type="submit" className="rounded-xl bg-[#0B1120] px-4 py-2 text-xs font-bold text-white dark:bg-emerald-600">
+              <button type="submit" className="rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-white dark:bg-emerald-600">
                 Add Season
               </button>
             </form>
@@ -1462,7 +1462,7 @@ export function AdminPortalClient() {
                 <input required placeholder="Code (e.g. PITCH-D)" value={vCode} onChange={(e) => setVCode(e.target.value.toUpperCase())} className="rounded-xl border border-slate-200 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-950" />
                 <input type="number" placeholder="Capacity" value={vCap} onChange={(e) => setVCap(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-950" />
               </div>
-              <button type="submit" className="rounded-xl bg-[#0B1120] px-4 py-2 text-xs font-bold text-white dark:bg-emerald-600">
+              <button type="submit" className="rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-white dark:bg-emerald-600">
                 Add Venue
               </button>
             </form>
@@ -1668,7 +1668,7 @@ export function AdminPortalClient() {
               <input type="checkbox" checked={annPwa} onChange={(e) => setAnnPwa(e.target.checked)} />
               Flag as PWA announcement
             </label>
-            <button type="submit" className="w-full rounded-xl bg-[#0B1120] px-4 py-2 text-xs font-bold text-white dark:bg-emerald-600">
+            <button type="submit" className="w-full rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-white dark:bg-emerald-600">
               Publish Announcement
             </button>
           </form>
