@@ -1107,7 +1107,8 @@ export function AdminPortalClient() {
                   coachName: tCoach || null,
                   managerName: tMgr || null,
                   competitionId: tCompId ? Number(tCompId) : null,
-                  status: "active",
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  status: (tEditId && (data.teams ?? []).find((x: any) => x.id === tEditId)?.status) || "active",
                   isSample: false,
                 },
                 tEditId ? "PATCH" : "POST"
@@ -1170,14 +1171,53 @@ export function AdminPortalClient() {
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-8 h-fit">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {(data.teams ?? []).map((t: any) => (
-              <div key={t.id} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900">
+              <div key={t.id} className={`flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900 ${t.status === "archived" ? "opacity-60" : ""}`}>
                 <div className="flex items-center gap-3 min-w-0">
                   <TeamBadge name={t.name} shortName={t.shortName} logoUrl={t.logoUrl} primaryColor={t.primaryColor} secondaryColor={t.secondaryColor} size="md" />
                   <div className="min-w-0">
                     <p className="font-display font-bold truncate">{t.name}</p>
-                    <p className="text-[11px] text-slate-500 truncate">{t.department}</p>
+                    <p className="text-[11px] text-slate-500 truncate">
+                      {t.department}
+                      {t.status === "archived" ? " • Archived" : ""}
+                    </p>
                   </div>
                 </div>
+                <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const archiving = t.status !== "archived";
+                    if (archiving && !window.confirm(`Archive ${t.name}? It will disappear from the public site but its matches and stats are kept.`)) return;
+                    const r = await apiPost("/api/admin/teams/status", { id: t.id, status: archiving ? "archived" : "active" });
+                    if (r) {
+                      showNotice(`${archiving ? "Archived" : "Restored"} ${t.name}.`);
+                      await load();
+                    }
+                  }}
+                  className="rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:border-amber-400 dark:border-slate-700"
+                >
+                  {t.status === "archived" ? "Restore" : "Archive"}
+                </button>
+                {isSuperAdmin && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (!window.confirm(`Permanently delete ${t.name}? This cannot be undone.`)) return;
+                      setError(null);
+                      const res = await fetch(`/api/admin/teams?id=${t.id}`, { method: "DELETE" });
+                      const d = await res.json().catch(() => ({}));
+                      if (!res.ok) {
+                        setError(d.error || "Could not delete the team.");
+                        return;
+                      }
+                      showNotice(`Deleted ${t.name}.`);
+                      await load();
+                    }}
+                    className="rounded-lg border border-rose-300 px-2.5 py-1 font-semibold text-rose-600 hover:bg-rose-50 dark:border-rose-500/40 dark:text-rose-400 dark:hover:bg-rose-500/10"
+                  >
+                    Delete
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -1191,10 +1231,11 @@ export function AdminPortalClient() {
                     setTCoach(t.coachName || "");
                     setTMgr(t.managerName || "");
                   }}
-                  className="shrink-0 rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:border-emerald-500 dark:border-slate-700"
+                  className="rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:border-emerald-500 dark:border-slate-700"
                 >
                   Edit
                 </button>
+                </div>
               </div>
             ))}
           </div>

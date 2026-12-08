@@ -1,8 +1,8 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
-import { teams, competitionTeams } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { teams, competitionTeams, matches, teamMemberships } from "@/db/schema";
+import { eq, or, count } from "drizzle-orm";
 import { getClientIp, privateJson, requireApiAuth } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 import { isSafeHttpOrLocalUrl, sanitizeHexColor, slugify } from "@/lib/utils";
@@ -156,4 +156,55 @@ export async function PATCH(req: NextRequest) {
   });
 
   return privateJson({ ok: true, team: updated });
+}
+
+/**
+ * Permanently delete a team. Only allowed when the team has no matches and no
+ * squad members, so history is never lost. Otherwise the admin should archive it.
+ */
+export async function DELETE(req: NextRequest) {
+  const auth = await requireApiAuth(req, {
+    roles: ["super_admin"],
+    permission: "teams.manage",
+  });
+  if ("error" in auth) return auth.error;
+
+  const id = Number(new URL(req.url).searchParams.get("id"));
+  if (!Number.isInteger(id) || id <= 0) {
+    return privateJson({ error: "A valid team id is required." }, { status: 400 });
+  }
+
+  const [team] = await db.select().from(teams).where(eq(teams.id, id)).limit(1);
+  if (!team) return privateJson({ error: "Team not found." }, { status: 404 });
+
+  const [{ value: matchCount }] = await db
+    .select({ value: count() })
+    .from(matches)
+    .where(or(eq(matches.homeTeamId, id), eq(matches.awayTeamId, id)));
+  const [{ value: squadCount }] = await db
+    .select({ value: count() })
+    .from(teamMemberships)
+    .where(eq(teamMemberships.teamId, id));
+
+  if (matchCount > 0 || squadCount > 0) {
+    return privateJson(
+      {
+        error: `${team.name} has ${matchCount} match(es) and ${squadCount} squad record(s), so it can't be deleted permanently. Archive it instead.`,
+      },
+      { status: 409 }
+    );
+  }
+
+  await db.delete(teams).where(eq(teams.id, id));
+
+  await logAudit({
+    actor: auth.user,
+    action: "team.deleted",
+    entityType: "team",
+    entityId: id,
+    summary: `Permanently deleted team ${team.name}`,
+    ipAddress: getClientIp(req),
+  });
+
+  return privateJson({ ok: true });
 }
