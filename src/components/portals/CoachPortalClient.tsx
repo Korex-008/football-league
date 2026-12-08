@@ -20,6 +20,7 @@ import { FootballPitch, type PitchNode } from "@/components/ui/FootballPitch";
 import { TeamBadge } from "@/components/ui/TeamBadge";
 import { WorkflowBadge, FormPills } from "@/components/ui/StatusBadge";
 import { ImageUploader } from "@/components/ui/ImageUploader";
+import { TeamProfileEditor, PlayerPhotoCell } from "@/components/portals/StaffTeamTools";
 import { FORMATION_NAMES, getFormationSlots } from "@/lib/formations";
 import { formatDateTime } from "@/lib/utils";
 
@@ -45,7 +46,7 @@ export function CoachPortalClient() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  const [tab, setTab] = useState<"lineup" | "history" | "squad" | "requests" | "stats">("lineup");
+  const [tab, setTab] = useState<"lineup" | "history" | "squad" | "requests" | "stats" | "team">("lineup");
 
   // Interactive Lineup Editor State
   const [selectedMatchId, setSelectedMatchId] = useState<number>(0);
@@ -493,6 +494,7 @@ export function CoachPortalClient() {
           { id: "squad", label: `My Squad (${squad.length})`, icon: Users },
           { id: "requests", label: "Registration & Transfers", icon: UserPlus },
           { id: "stats", label: "Team Statistics", icon: BarChart3 },
+          { id: "team", label: "Team Profile & Crest", icon: Users },
         ].map((t) => {
           const Icon = t.icon;
           return (
@@ -859,6 +861,7 @@ export function CoachPortalClient() {
                 <tr className="border-b border-slate-200 bg-slate-50 text-[10px] font-bold uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-950/60">
                   <th className="py-3 pl-5 pr-2">#</th>
                   <th className="px-2 py-3">Digital ID</th>
+                  <th className="px-2 py-3">Photo</th>
                   <th className="px-2 py-3">Player</th>
                   <th className="px-2 py-3">Position</th>
                   <th className="px-2 py-3">Role</th>
@@ -874,6 +877,17 @@ export function CoachPortalClient() {
                         {p.publicId}
                       </Link>
                     </td>
+                    <td className="px-2 py-3">
+                      <PlayerPhotoCell
+                        playerId={p.playerId}
+                        name={p.fullName}
+                        photoUrl={p.photoUrl}
+                        onChanged={(m) => {
+                          notify(m);
+                          void loadPortal();
+                        }}
+                      />
+                    </td>
                     <td className="px-2 py-3 font-bold">{p.fullName}</td>
                     <td className="px-2 py-3 font-mono">{p.primaryPosition}</td>
                     <td className="px-2 py-3 text-slate-500">{p.squadRole}</td>
@@ -886,6 +900,17 @@ export function CoachPortalClient() {
             </table>
           </div>
         </div>
+      )}
+
+      {/* TEAM PROFILE & CREST */}
+      {tab === "team" && data.team && (
+        <TeamProfileEditor
+          team={data.team}
+          onSaved={(m) => {
+            notify(m);
+            void loadPortal();
+          }}
+        />
       )}
 
       {/* TAB 4: REGISTRATION, CORRECTION & TRANSFER REQUESTS */}

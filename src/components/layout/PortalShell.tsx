@@ -14,6 +14,7 @@ import {
   CheckCheck,
 } from "lucide-react";
 import { usePwa } from "@/components/pwa/PwaProvider";
+import { MyPhotoCard } from "@/components/ui/MyPhotoCard";
 import { formatDateTime } from "@/lib/utils";
 import {
   REQUIRED_FOOTER_DEDICATION,
@@ -219,6 +220,9 @@ export function PortalShell({
       </header>
 
       <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+        {userRoles.some((r) => ["coach", "team_manager", "match_official", "news_editor"].includes(r)) && (
+          <MyPhotoCard fullName={userFullName} />
+        )}
         {children}
       </main>
 

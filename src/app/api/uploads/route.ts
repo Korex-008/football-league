@@ -65,7 +65,7 @@ export async function GET(req: NextRequest) {
  */
 export async function POST(req: NextRequest) {
   const auth = await requireApiAuth(req, {
-    roles: ["super_admin", "competition_admin", "news_editor", "coach", "team_manager"],
+    roles: ["super_admin", "competition_admin", "news_editor", "coach", "team_manager", "match_official"],
   });
   if ("error" in auth) return auth.error;
 
@@ -108,6 +108,7 @@ export async function POST(req: NextRequest) {
   const allowedCategories = new Set([
     "team_logo",
     "player_photo",
+    "profile_photo",
     "news_cover",
     "gallery",
     "highlight_thumb",

@@ -7,10 +7,12 @@ export function ImageUploader({
   category,
   onUploaded,
   label = "Upload Image (JPG/PNG/WEBP, max 3MB)",
+  showUrl = true,
 }: {
-  category: "team_logo" | "player_photo" | "news_cover" | "gallery" | "highlight_thumb";
+  category: "team_logo" | "player_photo" | "profile_photo" | "news_cover" | "gallery" | "highlight_thumb";
   onUploaded: (url: string) => void;
   label?: string;
+  showUrl?: boolean;
 }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +62,7 @@ export function ImageUploader({
           className="sr-only"
         />
       </label>
-      {doneUrl && (
+      {doneUrl && showUrl && (
         <p className="flex items-center gap-1 text-[11px] text-emerald-600">
           <CheckCircle2 className="h-3.5 w-3.5" /> Saved metadata URL: {doneUrl}
         </p>
