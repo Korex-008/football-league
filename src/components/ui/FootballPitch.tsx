@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export interface PitchNode {
@@ -13,6 +14,8 @@ export interface PitchNode {
   fullName?: string;
   isCaptain?: boolean;
   isGoalkeeper?: boolean;
+  publicId?: string;
+  photoUrl?: string | null;
 }
 
 interface FootballPitchProps {
@@ -49,6 +52,8 @@ export function FootballPitch({
 }: FootballPitchProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [draggingSlot, setDraggingSlot] = useState<number | null>(null);
+  const [cardSlot, setCardSlot] = useState<number | null>(null);
+  const cardNode = cardSlot !== null ? nodes.find((n) => n.slotIndex === cardSlot && n.playerId !== null) : undefined;
 
   const safeColor = /^#[0-9a-fA-F]{6}$/.test(primaryColor) ? primaryColor : "#059669";
 
@@ -147,7 +152,12 @@ export function FootballPitch({
             <button
               key={node.slotIndex}
               type="button"
-              onClick={() => onSelectSlot?.(node.slotIndex)}
+              onClick={() => {
+                onSelectSlot?.(node.slotIndex);
+                if (!interactive && node.playerId !== null) {
+                  setCardSlot((cur) => (cur === node.slotIndex ? null : node.slotIndex));
+                }
+              }}
               onPointerDown={(e) => {
                 if (!interactive) return;
                 (e.currentTarget as HTMLButtonElement).setPointerCapture(e.pointerId);
@@ -157,10 +167,12 @@ export function FootballPitch({
               style={{
                 left: `${node.pitchX}%`,
                 top: `${node.pitchY}%`,
+                ...(interactive ? {} : { animationDelay: `${node.slotIndex * 60}ms` }),
               }}
               className={cn(
                 "group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus:outline-none",
-                interactive ? "cursor-grab active:cursor-grabbing" : "cursor-default",
+                !interactive && "animate-pop",
+                interactive ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
                 draggingSlot === node.slotIndex && "z-30 scale-110",
                 isSelected && "z-20"
               )}
@@ -215,6 +227,43 @@ export function FootballPitch({
             </button>
           );
         })}
+
+        {/* Tap a player: profile card slides up from the bottom of the pitch */}
+        {cardNode && (
+          <div className="animate-unfold absolute inset-x-2 bottom-2 z-40 flex items-center gap-3 rounded-xl border border-white/15 bg-slate-950/92 p-3 text-white shadow-2xl backdrop-blur-md">
+            {cardNode.photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={cardNode.photoUrl} alt={cardNode.fullName ?? "Player"} className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-amber-300" />
+            ) : (
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-amber-500 font-display text-2xl font-extrabold text-slate-950">
+                {cardNode.jerseyNumber ?? "•"}
+              </span>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-display text-xl font-bold uppercase leading-tight">{cardNode.fullName}</p>
+              <p className="text-xs text-slate-300">
+                #{cardNode.jerseyNumber ?? "-"} · {cardNode.positionLabel}
+                {cardNode.isCaptain ? " · Captain" : ""}
+              </p>
+            </div>
+            {cardNode.publicId && (
+              <Link
+                href={`/players/${cardNode.publicId}`}
+                className="shrink-0 rounded-lg bg-amber-300 px-3 py-2 text-xs font-bold text-slate-950 hover:bg-amber-200"
+              >
+                Profile
+              </Link>
+            )}
+            <button
+              type="button"
+              aria-label="Close player card"
+              onClick={() => setCardSlot(null)}
+              className="shrink-0 rounded-full p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+            >
+              ✕
+            </button>
+          </div>
+        )}
       </div>
 
       {interactive && (

@@ -60,6 +60,7 @@ export function StandingsClient({
   brandingName: string;
 }) {
   const [activeId, setActiveId] = useState<number>(bundles[0]?.id ?? 0);
+  const [openId, setOpenId] = useState<number | null>(null);
   const active = bundles.find((b) => b.id === activeId) ?? bundles[0];
 
   if (!active) {
@@ -238,10 +239,13 @@ export function StandingsClient({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
-                    {rows.map((r) => (
+                    {rows.map((r, rowIdx) => (
+                      <React.Fragment key={r.id}>
                       <tr
-                        key={r.id}
-                        className="transition-colors hover:bg-slate-50/90 dark:hover:bg-slate-800/40"
+                        onClick={() => setOpenId((cur) => (cur === r.id ? null : r.id))}
+                        aria-expanded={openId === r.id}
+                        className="animate-rise cursor-pointer transition-colors hover:bg-slate-50/90 dark:hover:bg-slate-800/40"
+                        style={{ animationDelay: `${Math.min(rowIdx, 12) * 45}ms` }}
                       >
                         <td className="relative py-3.5 pl-5 pr-2 font-mono font-bold text-slate-700 dark:text-slate-200">
                           {r.zone === "qualification" && (
@@ -261,6 +265,7 @@ export function StandingsClient({
                         <td className="px-2 py-3.5">
                           <Link
                             href={`/teams/${r.teamSlug}`}
+                            onClick={(e) => e.stopPropagation()}
                             className="flex items-center gap-2.5 font-semibold text-slate-900 hover:text-emerald-600 dark:text-white dark:hover:text-emerald-400"
                           >
                             <TeamBadge
@@ -306,6 +311,51 @@ export function StandingsClient({
                           <FormPills form={r.form} />
                         </td>
                       </tr>
+                      {openId === r.id && (
+                        <tr className="bg-slate-50 dark:bg-slate-950/50">
+                          <td colSpan={12} className="px-5 py-4">
+                            <div className="animate-unfold grid gap-4 sm:grid-cols-3">
+                              <div>
+                                <p className="text-[11px] font-semibold text-slate-500">Results</p>
+                                <div className="mt-2 flex h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                                  <div className="bg-emerald-500" style={{ width: `${r.played ? (r.won / r.played) * 100 : 0}%` }} />
+                                  <div className="bg-slate-400" style={{ width: `${r.played ? (r.drawn / r.played) * 100 : 0}%` }} />
+                                  <div className="bg-rose-500" style={{ width: `${r.played ? (r.lost / r.played) * 100 : 0}%` }} />
+                                </div>
+                                <p className="mt-1.5 text-[11px] text-slate-500">
+                                  {r.won} won · {r.drawn} drawn · {r.lost} lost
+                                </p>
+                              </div>
+                              <div>
+                                <p className="text-[11px] font-semibold text-slate-500">Goals</p>
+                                <p className="mt-1 font-display text-3xl font-extrabold text-slate-900 dark:text-white">
+                                  {r.goalsFor}
+                                  <span className="mx-1.5 text-slate-400">-</span>
+                                  {r.goalsAgainst}
+                                </p>
+                                <p className="text-[11px] text-slate-500">
+                                  {r.played ? (r.goalsFor / r.played).toFixed(1) : "0.0"} scored per match
+                                </p>
+                              </div>
+                              <div className="flex items-end justify-between gap-3 sm:justify-end">
+                                <div>
+                                  <p className="text-[11px] font-semibold text-slate-500">Win rate</p>
+                                  <p className="mt-1 font-display text-3xl font-extrabold text-amber-600 dark:text-amber-300">
+                                    {r.played ? Math.round((r.won / r.played) * 100) : 0}%
+                                  </p>
+                                </div>
+                                <Link
+                                  href={`/teams/${r.teamSlug}`}
+                                  className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white hover:bg-slate-700 dark:bg-amber-300 dark:text-slate-950 dark:hover:bg-amber-200"
+                                >
+                                  Team page
+                                </Link>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                      </React.Fragment>
                     ))}
                   </tbody>
                 </table>

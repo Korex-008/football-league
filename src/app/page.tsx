@@ -12,6 +12,8 @@ import { db } from "@/db";
 import { newsArticles, teams } from "@/db/schema";
 import { eq, desc, asc } from "drizzle-orm";
 import { PublicShell } from "@/components/layout/PublicShell";
+import { Reveal } from "@/components/motion/Reveal";
+import { Tilt } from "@/components/motion/Tilt";
 import { HomeHeroScoreboard } from "@/components/public/HomeHeroScoreboard";
 import { MatchCard } from "@/components/ui/MatchCard";
 import { TeamBadge } from "@/components/ui/TeamBadge";
@@ -158,14 +160,16 @@ export default async function HomePage() {
 
       {/* Results ticker */}
       {tickerItems.length > 0 && (
-        <div className="border-y border-white/10 bg-slate-900">
-          <div className="mx-auto flex max-w-7xl items-center gap-3 overflow-x-auto px-4 py-3 scrollbar-thin sm:px-6">
-            {tickerItems.map((m) => {
+        <div className="ticker-wrap overflow-hidden border-y border-white/10 bg-slate-900">
+          <div className="ticker-track gap-3 py-3 pl-3">
+            {[...tickerItems, ...tickerItems].map((m, i) => {
               const played = m.status === "full_time" || m.status === "live" || m.status === "half_time";
               return (
                 <Link
-                  key={m.id}
+                  key={`${m.id}-${i}`}
                   href={`/matches/${m.id}`}
+                  aria-hidden={i >= tickerItems.length ? true : undefined}
+                  tabIndex={i >= tickerItems.length ? -1 : undefined}
                   className="flex shrink-0 items-center gap-3 rounded-lg bg-white/5 px-4 py-2 text-sm text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10"
                 >
                   <span className="font-semibold">{m.homeTeam.shortName}</span>
@@ -205,6 +209,7 @@ export default async function HomePage() {
         )}
 
         {/* Matches + table */}
+        <Reveal>
         <section className="mt-12 grid gap-10 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-7">
             {liveMatches.length > 0 && (
@@ -348,8 +353,10 @@ export default async function HomePage() {
             </div>
           </aside>
         </section>
+        </Reveal>
 
         {/* Leaders */}
+        <Reveal>
         <section className="mt-16">
           <SectionHead title="Player leaders" sub="Verified match data only" href="/statistics" cta="All stats" />
           <div className="grid gap-5 md:grid-cols-2">
@@ -418,8 +425,10 @@ export default async function HomePage() {
             })}
           </div>
         </section>
+        </Reveal>
 
         {/* Teams */}
+        <Reveal>
         <section className="mt-16">
           <SectionHead title="The clubs" sub="Every team in the competition" href="/teams" cta="All teams" />
           {activeTeams.length === 0 ? (
@@ -429,10 +438,10 @@ export default async function HomePage() {
               {activeTeams.slice(0, 8).map((team) => {
                 const standing = tableRows.find((r) => r.teamId === team.id);
                 return (
+                  <Tilt key={team.id}>
                   <Link
-                    key={team.id}
                     href={`/teams/${team.slug}`}
-                    className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-slate-900/60"
+                    className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-xl dark:border-white/10 dark:bg-slate-900/60"
                   >
                     <div
                       className="relative flex h-28 items-center justify-center"
@@ -466,13 +475,16 @@ export default async function HomePage() {
                       </div>
                     </div>
                   </Link>
+                  </Tilt>
                 );
               })}
             </div>
           )}
         </section>
+        </Reveal>
 
         {/* News */}
+        <Reveal>
         <section className="mt-16">
           <SectionHead title="Newsroom" sub="Reports, previews and announcements" href="/news" cta="All news" />
           {!leadStory ? (
@@ -547,8 +559,10 @@ export default async function HomePage() {
             </div>
           )}
         </section>
+        </Reveal>
 
         {/* Supporters call to action */}
+        <Reveal>
         <section className="mt-16 grid gap-5 md:grid-cols-3">
           <Link
             href="/supporters"
@@ -591,6 +605,7 @@ export default async function HomePage() {
             </div>
           </Link>
         </section>
+        </Reveal>
       </div>
       <div className="h-8" />
     </PublicShell>

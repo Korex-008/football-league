@@ -3,6 +3,7 @@ import Link from "next/link";
 import { db } from "@/db";
 import { teams, teamMemberships } from "@/db/schema";
 import { eq, asc, sql } from "drizzle-orm";
+import { Tilt } from "@/components/motion/Tilt";
 import { PageHero } from "@/components/layout/PageHero";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { TeamBadge } from "@/components/ui/TeamBadge";
@@ -54,9 +55,9 @@ export default async function TeamsPage() {
             const squadSize = countByTeam.get(team.id) ?? 0;
 
             return (
+              <Tilt key={team.id}>
               <div
-                key={team.id}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:border-amber-400/60 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
               >
                 <div
                   className="h-2 w-full"
@@ -88,7 +89,7 @@ export default async function TeamsPage() {
 
                   <Link href={`/teams/${team.slug}`} className="mt-4 block">
                     <div className="flex items-center gap-2">
-                      <h2 className="truncate font-display text-base font-extrabold text-slate-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                      <h2 className="truncate font-display text-2xl font-extrabold uppercase leading-none text-slate-900 group-hover:text-amber-600 dark:text-white dark:group-hover:text-amber-200">
                         {team.name.replace(" (Sample)", "")}
                       </h2>
                       {team.isSample && <SamplePill />}
@@ -130,6 +131,7 @@ export default async function TeamsPage() {
                   </div>
                 </div>
               </div>
+              </Tilt>
             );
           })}
         </div>

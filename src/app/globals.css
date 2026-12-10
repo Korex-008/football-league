@@ -167,3 +167,127 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .animate-board-in { animation: none; }
   .rounded-2xl { transition: none; }
 }
+
+/* ---------- Cinematic motion ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal[data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance: each line rises in, one after another */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Floodlight beams that slowly sweep across the pitch */
+.beam {
+  position: absolute;
+  top: -35%;
+  width: 70%;
+  height: 170%;
+  pointer-events: none;
+  background: conic-gradient(from 168deg at 50% 0%, transparent 0deg, rgba(255, 236, 190, 0.16) 9deg, transparent 24deg);
+  transform-origin: 50% 0;
+  mix-blend-mode: screen;
+  animation: beam-sweep 16s ease-in-out infinite alternate;
+}
+.beam-b { animation-duration: 21s; animation-direction: alternate-reverse; }
+@keyframes beam-sweep {
+  from { transform: rotate(-13deg); }
+  to   { transform: rotate(13deg); }
+}
+
+/* Mown stripes drift slowly, like a camera panning the pitch */
+@keyframes stripes-pan {
+  from { background-position-x: 0; }
+  to   { background-position-x: 128px; }
+}
+.pitch-stripes-pan { animation: stripes-pan 24s linear infinite; }
+
+/* Results ticker runs on its own */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.ticker-track { display: flex; width: max-content; animation: ticker 38s linear infinite; }
+.ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-rise, .beam, .pitch-stripes-pan { animation: none; }
+  .ticker-track { animation: none; }
+  .ticker-wrap { overflow-x: auto; }
+}
+
+/* ---------- Live-match and interactive motion ---------- */
+
+@keyframes pop {
+  0%   { transform: scale(0.55); opacity: 0; }
+  60%  { transform: scale(1.14); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop { animation: pop 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+
+/* Goal flash */
+@keyframes goal-overlay {
+  0%   { opacity: 0; }
+  7%   { opacity: 1; }
+  86%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes goal-text {
+  0%   { transform: scale(0.35) rotate(-5deg); opacity: 0; }
+  16%  { transform: scale(1.14) rotate(1.5deg); opacity: 1; }
+  28%  { transform: scale(1) rotate(0); }
+  100% { transform: scale(1.05); }
+}
+@keyframes goal-ring {
+  from { transform: scale(0.3); opacity: 0.95; }
+  to   { transform: scale(7); opacity: 0; }
+}
+.goal-overlay { animation: goal-overlay 5.2s ease-out both; }
+.goal-text { animation: goal-text 5.2s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.goal-ring { animation: goal-ring 1.6s ease-out both; }
+
+/* A newly arrived match event pulses once */
+@keyframes event-flash {
+  0%   { box-shadow: 0 0 0 0 rgba(252, 211, 77, 0.75); }
+  100% { box-shadow: 0 0 0 16px rgba(252, 211, 77, 0); }
+}
+.event-fresh { animation: event-flash 1.4s ease-out 2; border-radius: 0.75rem; }
+
+/* Live minute bar */
+.minute-bar { transition: width 1s linear; }
+
+/* Tilting cards */
+.tilt-card { transition: transform 0.18s ease-out, box-shadow 0.2s; transform-style: preserve-3d; }
+.tilt-card:active { transform: scale(0.985); }
+.tilt-sheen {
+  --sheen-o: 0;
+  opacity: var(--sheen-o);
+  transition: opacity 0.25s;
+  background: radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 0%), rgba(255, 255, 255, 0.16) 0%, transparent 55%);
+}
+
+/* Expanding table detail */
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+.animate-unfold { animation: unfold 0.28s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop, .goal-text, .goal-ring, .animate-unfold, .event-fresh { animation: none; }
+  .goal-overlay { animation: none; }
+  .tilt-card { transition: none; }
+}

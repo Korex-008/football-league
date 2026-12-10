@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { CountUp } from "@/components/motion/CountUp";
+import { Countdown } from "@/components/motion/Countdown";
+import { GoalFlash } from "@/components/motion/GoalFlash";
 import Link from "next/link";
 import { ArrowRight, MapPin, Calendar, Radio, Trophy } from "lucide-react";
 import { usePwa } from "@/components/pwa/PwaProvider";
@@ -78,8 +81,25 @@ export function HomeHeroScoreboard({
 
   return (
     <section className="relative overflow-hidden bg-slate-950 text-white">
+      {heroMatch && (
+        <GoalFlash
+          homeScore={heroMatch.homeScore ?? 0}
+          awayScore={heroMatch.awayScore ?? 0}
+          homeName={heroMatch.homeTeam.name}
+          awayName={heroMatch.awayTeam.name}
+          homeColor={heroMatch.homeTeam.primaryColor}
+          awayColor={heroMatch.awayTeam.primaryColor}
+          enabled={isLive}
+        />
+      )}
       {/* Floodlit pitch, drawn in CSS/SVG so it never depends on a photo file */}
-      <div className="pitch-stripes pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className={`pitch-stripes pointer-events-none absolute inset-0 ${lowData ? "" : "pitch-stripes-pan"}`} aria-hidden="true" />
+      {!lowData && (
+        <>
+          <div className="beam left-[-8%]" aria-hidden="true" />
+          <div className="beam beam-b right-[-8%]" aria-hidden="true" />
+        </>
+      )}
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
@@ -112,7 +132,7 @@ export function HomeHeroScoreboard({
         <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* Competition headline */}
           <div className="space-y-6 lg:col-span-6">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="animate-rise flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1 text-xs font-semibold text-amber-200">
                 <Trophy className="h-3.5 w-3.5" />
                 {seasonName}
@@ -124,7 +144,7 @@ export function HomeHeroScoreboard({
               )}
             </div>
 
-            <div>
+            <div className="animate-rise" style={{ animationDelay: "120ms" }}>
               <h1 className="font-display text-6xl font-extrabold uppercase leading-[0.88] text-white sm:text-7xl lg:text-8xl">
                 {competitionName}
               </h1>
@@ -134,7 +154,7 @@ export function HomeHeroScoreboard({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="animate-rise flex flex-wrap items-center gap-3" style={{ animationDelay: "260ms" }}>
               <Link
                 href="/fixtures"
                 className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-black/30 transition hover:bg-amber-200"
@@ -150,7 +170,7 @@ export function HomeHeroScoreboard({
               </Link>
             </div>
 
-            <dl className="flex max-w-md divide-x divide-white/10 border-t border-white/10 pt-5">
+            <dl className="animate-rise flex max-w-md divide-x divide-white/10 border-t border-white/10 pt-5" style={{ animationDelay: "380ms" }}>
               {[
                 { label: "Teams", value: totalTeams, tone: "text-white" },
                 { label: "Played", value: totalCompleted, tone: "text-white" },
@@ -158,7 +178,7 @@ export function HomeHeroScoreboard({
                 { label: "Live now", value: liveCount, tone: liveCount > 0 ? "text-rose-400" : "text-white" },
               ].map((k, idx) => (
                 <div key={k.label} className={idx === 0 ? "pr-5" : "px-5"}>
-                  <dd className={`score-numeral text-4xl ${k.tone}`}>{k.value}</dd>
+                  <dd className={`score-numeral text-4xl ${k.tone}`}><CountUp value={k.value} /></dd>
                   <dt className="mt-1.5 text-xs text-slate-400">{k.label}</dt>
                 </div>
               ))}
@@ -187,6 +207,13 @@ export function HomeHeroScoreboard({
                   </div>
                 </div>
 
+                {isUpcoming && (
+                  <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-amber-300/20 bg-amber-300/10 px-5 py-2.5 text-sm text-amber-100">
+                    <span className="font-semibold">Kick-off in</span>
+                    <Countdown target={heroMatch.kickoffAt} />
+                  </div>
+                )}
+
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-8 sm:gap-6 sm:px-7">
                   <Link href={`/teams/${heroMatch.homeTeam.slug}`} className="group flex flex-col items-center text-center">
                     <TeamBadge
@@ -213,9 +240,9 @@ export function HomeHeroScoreboard({
                     </div>
                   ) : (
                     <p className="score-numeral flex items-center gap-3 text-7xl text-white sm:gap-4 sm:text-8xl">
-                      <span>{heroMatch.homeScore}</span>
+                      <span key={`h${heroMatch.homeScore}`} className="animate-pop">{heroMatch.homeScore}</span>
                       <span className="h-14 w-px bg-white/20 sm:h-20" aria-hidden="true" />
-                      <span>{heroMatch.awayScore}</span>
+                      <span key={`a${heroMatch.awayScore}`} className="animate-pop">{heroMatch.awayScore}</span>
                     </p>
                   )}
 

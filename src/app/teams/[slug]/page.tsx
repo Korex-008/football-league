@@ -13,6 +13,7 @@ import {
 import { eq, and, asc } from "drizzle-orm";
 import { Download, MapPin, Shield, UserCheck } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
+import { Tilt } from "@/components/motion/Tilt";
 import { TeamBadge } from "@/components/ui/TeamBadge";
 import { FormPills, SamplePill, WorkflowBadge } from "@/components/ui/StatusBadge";
 import { MatchCard } from "@/components/ui/MatchCard";
@@ -132,6 +133,7 @@ export default async function TeamProfilePage({
                 primaryColor={team.primaryColor}
                 secondaryColor={team.secondaryColor}
                 size="xl"
+                className="animate-pop drop-shadow-2xl"
               />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -274,10 +276,10 @@ export default async function TeamProfilePage({
                   </h3>
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {members.map((p) => (
+                      <Tilt key={p.playerId}>
                       <Link
-                        key={p.playerId}
                         href={`/players/${p.publicId}`}
-                        className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 transition hover:border-emerald-500/60 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                        className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 transition hover:border-amber-400/60 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           {p.photoUrl ? (
@@ -296,7 +298,7 @@ export default async function TeamProfilePage({
                             </div>
                           )}
                           <div className="min-w-0">
-                            <p className="truncate font-display text-sm font-bold text-slate-900 group-hover:text-emerald-600 dark:text-white">
+                            <p className="truncate font-display text-lg font-bold uppercase leading-tight text-slate-900 group-hover:text-amber-600 dark:text-white dark:group-hover:text-amber-200">
                               {p.fullName}
                             </p>
                             <p className="font-mono text-[10px] text-slate-500">
@@ -314,6 +316,7 @@ export default async function TeamProfilePage({
                           <p>{p.appearances} apps</p>
                         </div>
                       </Link>
+                      </Tilt>
                     ))}
                   </div>
                 </div>

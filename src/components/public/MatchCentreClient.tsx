@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   MapPin,
@@ -21,6 +21,7 @@ import { usePwa } from "@/components/pwa/PwaProvider";
 import { TeamBadge } from "@/components/ui/TeamBadge";
 import { MatchStatusBadge, SamplePill } from "@/components/ui/StatusBadge";
 import { FootballPitch } from "@/components/ui/FootballPitch";
+import { GoalFlash } from "@/components/motion/GoalFlash";
 import { ShareButton } from "@/components/ui/ShareAndQr";
 import { EVENT_TYPE_LABELS } from "@/lib/constants";
 import { formatKickoffTime, formatMatchDate } from "@/lib/utils";
@@ -44,6 +45,28 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
   const [reminderSaved, setReminderSaved] = useState(false);
 
   const isLive = data.status === "live" || data.status === "half_time";
+
+  // Latest goal scorer for the goal flash, and a pulse for events that arrive while watching
+  const goalEvents: Array<{ id: number; player?: { fullName?: string } | null }> = (data.events ?? []).filter(
+    (e: { eventType: string }) => ["goal", "penalty_goal", "own_goal"].includes(e.eventType)
+  );
+  const lastScorer = goalEvents.length > 0 ? goalEvents[goalEvents.length - 1].player?.fullName ?? null : null;
+  const seenEventIds = useRef<Set<number> | null>(null);
+  const [freshEventIds, setFreshEventIds] = useState<number[]>([]);
+
+  useEffect(() => {
+    const ids: number[] = (data.events ?? []).map((e: { id: number }) => e.id);
+    if (seenEventIds.current === null) {
+      seenEventIds.current = new Set(ids);
+      return;
+    }
+    const added = ids.filter((id) => !seenEventIds.current!.has(id));
+    if (added.length === 0) return;
+    added.forEach((id) => seenEventIds.current!.add(id));
+    setFreshEventIds(added);
+    const t = setTimeout(() => setFreshEventIds([]), 3500);
+    return () => clearTimeout(t);
+  }, [data.events]);
 
   useEffect(() => {
     setReminderSaved(getMatchReminders().some((r) => r.matchId === data.id));
@@ -196,6 +219,16 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
 
   return (
     <div>
+      <GoalFlash
+        homeScore={data.homeScore ?? 0}
+        awayScore={data.awayScore ?? 0}
+        homeName={data.homeTeam.name}
+        awayName={data.awayTeam.name}
+        homeColor={data.homeTeam.primaryColor}
+        awayColor={data.awayTeam.primaryColor}
+        scorer={lastScorer}
+        enabled={isLive}
+      />
       {/* Broadcast Scoreboard Header */}
       <section className="relative overflow-hidden bg-slate-950 text-white">
         <div
@@ -244,7 +277,7 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
                 size="xl"
                 className="transition-transform group-hover:scale-105"
               />
-              <h1 className="mt-3 font-display text-sm font-extrabold text-white group-hover:text-emerald-400 sm:text-xl">
+              <h1 className="mt-3 font-display text-xl font-extrabold uppercase text-white group-hover:text-amber-200 sm:text-3xl">
                 {data.homeTeam.name.replace(" (Sample)", "")}
               </h1>
               {data.homeLineup && (
@@ -266,10 +299,10 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
                 </div>
               ) : (
                 <div className="rounded-2xl border border-slate-700/90 bg-slate-950/80 px-6 py-4 text-center shadow-2xl">
-                  <p className="font-mono text-4xl font-extrabold tracking-tight sm:text-6xl tabular-nums">
-                    {data.homeScore}
-                    <span className="mx-2 text-slate-600">:</span>
-                    {data.awayScore}
+                  <p className="score-numeral text-7xl sm:text-9xl">
+                    <span key={`h${data.homeScore}`} className="inline-block animate-pop">{data.homeScore}</span>
+                    <span className="mx-2 text-slate-600 sm:mx-4">:</span>
+                    <span key={`a${data.awayScore}`} className="inline-block animate-pop">{data.awayScore}</span>
                   </p>
                   {data.homeHalftimeScore != null && data.awayHalftimeScore != null && (
                     <p className="mt-1 font-mono text-[11px] text-slate-400">
@@ -298,7 +331,7 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
                 size="xl"
                 className="transition-transform group-hover:scale-105"
               />
-              <h2 className="mt-3 font-display text-sm font-extrabold text-white group-hover:text-emerald-400 sm:text-xl">
+              <h2 className="mt-3 font-display text-xl font-extrabold uppercase text-white group-hover:text-amber-200 sm:text-3xl">
                 {data.awayTeam.name.replace(" (Sample)", "")}
               </h2>
               {data.awayLineup && (
@@ -308,6 +341,27 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
               )}
             </Link>
           </div>
+
+          {isLive && (
+            <div className="mx-auto mb-6 max-w-md">
+              <div className="mb-1.5 flex items-center justify-between text-xs text-slate-300">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-rose-400">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-500" />
+                  </span>
+                  {data.status === "half_time" ? "Half-time" : "Live"}
+                </span>
+                <span className="font-semibold tabular-nums">{data.minute ?? 0}&apos;</span>
+              </div>
+              <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="minute-bar h-full rounded-full bg-gradient-to-r from-amber-300 to-rose-500"
+                  style={{ width: `${Math.min(100, Math.round(((data.minute ?? 0) / 90) * 100))}%` }}
+                />
+              </div>
+            </div>
+          )}
 
           {/* Goal scorer summary strip */}
           {data.events?.some((e: { eventType: string }) =>
@@ -494,7 +548,7 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
             ) : (
               <ol className="relative space-y-4 before:absolute before:left-1/2 before:top-2 before:bottom-2 before:hidden before:w-px before:-translate-x-1/2 before:bg-slate-200 dark:before:bg-slate-800 sm:before:block">
                 {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                {data.events.map((ev: any) => {
+                {data.events.map((ev: any, evIdx: number) => {
                   const isHome = ev.teamId === data.homeTeam.id;
                   const badgeColor =
                     ev.eventType === "goal" || ev.eventType === "penalty_goal"
@@ -508,7 +562,10 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
                   return (
                     <li
                       key={ev.id}
-                      className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]"
+                      className={`animate-rise grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr] ${
+                        freshEventIds.includes(ev.id) ? "event-fresh" : ""
+                      }`}
+                      style={{ animationDelay: `${Math.min(evIdx, 10) * 70}ms` }}
                     >
                       <div className={isHome ? "sm:text-right" : "hidden sm:block"}>
                         {isHome && (
