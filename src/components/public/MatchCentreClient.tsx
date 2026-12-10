@@ -20,7 +20,7 @@ import {
 import { usePwa } from "@/components/pwa/PwaProvider";
 import { TeamBadge } from "@/components/ui/TeamBadge";
 import { MatchStatusBadge, SamplePill } from "@/components/ui/StatusBadge";
-import { FootballPitch } from "@/components/ui/FootballPitch";
+import { CinematicPitch } from "@/components/ui/CinematicPitch";
 import { GoalFlash } from "@/components/motion/GoalFlash";
 import { ShareButton } from "@/components/ui/ShareAndQr";
 import { EVENT_TYPE_LABELS } from "@/lib/constants";
@@ -505,6 +505,12 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
             >
               <FileText className="h-3.5 w-3.5 text-emerald-600" /> PDF Sheet
             </button>
+            <a
+              href={`/compare?a=${data.homeTeam.slug}&b=${data.awayTeam.slug}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-300/40 dark:bg-amber-300/10 dark:text-amber-200"
+            >
+              Head to head
+            </a>
             <ShareButton
               title={`${data.homeTeam.shortName} vs ${data.awayTeam.shortName}`}
               path={`/matches/${data.id}`}
@@ -649,12 +655,11 @@ export function MatchCentreClient({ initialData, brandingName }: { initialData: 
                   >
                     {lineup ? (
                       <>
-                        <FootballPitch
+                        <CinematicPitch
                           nodes={lineup.starters}
-                          teamName={`${team.name.replace(" (Sample)", "")} (${side})`}
+                          teamName={team.name.replace(" (Sample)", "")}
                           formation={lineup.formation}
                           primaryColor={team.primaryColor}
-                          compact
                         />
                         <div className="mt-5 grid gap-4 sm:grid-cols-2">
                           <div>

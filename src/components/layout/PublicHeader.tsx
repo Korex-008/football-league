@@ -23,6 +23,7 @@ const PUBLIC_NAV = [
   { href: "/standings", label: "Standings" },
   { href: "/teams", label: "Teams" },
   { href: "/statistics", label: "Stats" },
+  { href: "/compare", label: "Compare" },
   { href: "/news", label: "News" },
   { href: "/archives", label: "Archives" },
 ];

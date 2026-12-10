@@ -14,6 +14,9 @@ import { eq, and, asc } from "drizzle-orm";
 import { Download, MapPin, Shield, UserCheck } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { Tilt } from "@/components/motion/Tilt";
+import { CinematicPitch } from "@/components/ui/CinematicPitch";
+import { StrengthBars } from "@/components/ui/StrengthBars";
+import { getTeamTactics } from "@/lib/public-queries";
 import { TeamBadge } from "@/components/ui/TeamBadge";
 import { FormPills, SamplePill, WorkflowBadge } from "@/components/ui/StatusBadge";
 import { MatchCard } from "@/components/ui/MatchCard";
@@ -84,6 +87,7 @@ export default async function TeamProfilePage({
   const standing = standingArr[0] ?? null;
   const tStat = tStatArr[0] ?? null;
   const pStatMap = new Map(pStatsArr.map((p) => [p.playerId, p]));
+  const tactics = await getTeamTactics(team.id);
 
   const enrichedSquad = squadRows.map((p) => {
     const s = pStatMap.get(p.playerId);
@@ -260,6 +264,68 @@ export default async function TeamProfilePage({
           </div>
         </div>
 
+        {/* Tactics board: angled pitch with rated players, plus team strength */}
+        <section>
+          <h2 className="mb-4 font-display text-3xl font-extrabold uppercase leading-none text-slate-900 dark:text-white">
+            Tactics board
+          </h2>
+          <div className="grid items-start gap-6 lg:grid-cols-5">
+            <div className="lg:col-span-3">
+              {tactics.latest ? (
+                <CinematicPitch
+                  nodes={tactics.latest.starters}
+                  teamName={team.name.replace(" (Sample)", "")}
+                  formation={tactics.latest.formation}
+                  primaryColor={team.primaryColor}
+                />
+              ) : (
+                <div className="rounded-2xl border border-dashed border-slate-300 px-6 py-14 text-center text-sm text-slate-500 dark:border-white/15 dark:text-slate-400">
+                  The starting XI appears here once a lineup is published for a match.
+                </div>
+              )}
+            </div>
+            <div className="space-y-5 lg:col-span-2">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-slate-900/60">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <p className="font-display text-3xl font-extrabold uppercase leading-none text-slate-900 dark:text-white">
+                    Team strength
+                  </p>
+                  <Link
+                    href={`/compare?a=${team.slug}`}
+                    className="rounded-full bg-amber-300 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-200"
+                  >
+                    Compare teams
+                  </Link>
+                </div>
+                <StrengthBars
+                  color={team.primaryColor}
+                  rated={tactics.strength.rated}
+                  rows={[
+                    { label: "Attack", value: tactics.strength.attack },
+                    { label: "Defence", value: tactics.strength.defence },
+                    { label: "Results", value: tactics.strength.results },
+                  ]}
+                />
+              </div>
+              {tactics.formationUse.length > 0 && (
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-slate-900/60">
+                  <p className="mb-3 text-xs font-semibold text-slate-500 dark:text-slate-400">Formations used</p>
+                  <ul className="space-y-2">
+                    {tactics.formationUse.slice(0, 4).map((f) => (
+                      <li key={f.formation} className="flex items-center justify-between text-sm">
+                        <span className="font-display text-2xl font-bold text-slate-900 dark:text-white">{f.formation}</span>
+                        <span className="text-slate-500 dark:text-slate-400">
+                          {f.count} {f.count === 1 ? "match" : "matches"}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
         {/* Squad Roster */}
         <section>
           <h2 className="mb-4 font-display text-lg font-extrabold text-slate-900 dark:text-white">
@@ -311,7 +377,7 @@ export default async function TeamProfilePage({
                             )}
                           </div>
                         </div>
-                        <div className="text-right font-mono text-[11px] text-slate-500 shrink-0">
+                        <div className="shrink-0 text-right font-mono text-[11px] text-slate-500">
                           <p className="font-bold text-slate-900 dark:text-white">{p.goals}G / {p.assists}A</p>
                           <p>{p.appearances} apps</p>
                         </div>

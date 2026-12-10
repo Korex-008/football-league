@@ -291,3 +291,46 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .goal-overlay { animation: none; }
   .tilt-card { transition: none; }
 }
+
+/* ---------- Cinematic pitch: players drop in one by one ---------- */
+@keyframes cine-drop {
+  0%   { opacity: 0; transform: translateY(-46px) scale(1.35); filter: blur(3px); }
+  55%  { opacity: 1; transform: translateY(4px) scale(0.97); filter: blur(0); }
+  75%  { transform: translateY(-2px) scale(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+.cine-drop { position: relative; opacity: 0; animation: cine-drop 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) forwards; }
+@keyframes cine-land {
+  0%   { opacity: 0; transform: translateX(-50%) scale(0.2); }
+  35%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.9); }
+}
+.cine-land { opacity: 0; animation: cine-land 0.7s ease-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-drop { animation: none; opacity: 1; }
+  .cine-land { animation: none; opacity: 0; }
+}
+
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.bar-grow { transform-origin: left; animation: bar-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .bar-grow { animation: none; } }
+
+/* Collectible player card shine */
+@keyframes card-shine {
+  0%   { transform: translateX(-130%) skewX(-18deg); }
+  60%  { transform: translateX(130%) skewX(-18deg); }
+  100% { transform: translateX(130%) skewX(-18deg); }
+}
+.card-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: card-shine 4.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .card-shine::before { animation: none; opacity: 0; } }

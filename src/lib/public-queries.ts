@@ -21,6 +21,13 @@ import {
   supporterInteractions,
 } from "@/db/schema";
 import { eq, and, desc, asc, inArray, or, sql } from "drizzle-orm";
+import {
+  computeRating,
+  computeTeamStrength,
+  roleGroupFromLabel,
+  sumRatingInputs,
+  sumTeamStrengthInputs,
+} from "@/lib/ratings";
 
 export async function getActiveSeasonAndCompetition() {
   const allSeasons = await db
@@ -375,6 +382,30 @@ export async function getMatchCentreData(matchId: number) {
           .orderBy(asc(lineupPlayers.slotIndex))
       : [];
 
+  // Attach a performance rating to every lineup player (from verified stats only)
+  const lpPlayerIds = Array.from(new Set(lpRows.map((p) => p.playerId)));
+  const lpStatRows =
+    lpPlayerIds.length > 0
+      ? await db
+          .select()
+          .from(playerStatistics)
+          .where(
+            and(eq(playerStatistics.competitionId, m.competitionId), inArray(playerStatistics.playerId, lpPlayerIds))
+          )
+      : [];
+  const ratedLpRows = lpRows.map((p) => {
+    const mine = lpStatRows.filter((r) => r.playerId === p.playerId);
+    const stats = sumRatingInputs(mine);
+    return {
+      ...p,
+      rating: computeRating(stats, roleGroupFromLabel(p.positionLabel || p.primaryPosition)),
+      goals: stats.goals,
+      assists: stats.assists,
+      appearances: stats.appearances,
+      motmAwards: stats.motmAwards,
+    };
+  });
+
   // Resolve event player names safely (public fields only)
   const evPlayerIds = Array.from(
     new Set(
@@ -399,7 +430,7 @@ export async function getMatchCentreData(matchId: number) {
   const formatLineup = (teamId: number) => {
     const lu = lineupRows.find((l) => l.teamId === teamId);
     if (!lu) return null;
-    const allP = lpRows.filter((p) => p.lineupId === lu.id);
+    const allP = ratedLpRows.filter((p) => p.lineupId === lu.id);
     return {
       id: lu.id,
       teamId: lu.teamId,
@@ -570,4 +601,132 @@ export async function getTeamStatsForCompetition(competitionId: number) {
     .innerJoin(teams, eq(teamStatistics.teamId, teams.id))
     .where(eq(teamStatistics.competitionId, competitionId))
     .orderBy(desc(teamStatistics.goalsFor), desc(teamStatistics.cleanSheets));
+}
+
+
+/** A team's latest published lineup, its favourite formations, and its strength ratings. */
+export async function getTeamTactics(teamId: number) {
+  const luRows = await db
+    .select({
+      id: lineups.id,
+      formation: lineups.formation,
+      matchId: lineups.matchId,
+      competitionId: matches.competitionId,
+      kickoffAt: matches.kickoffAt,
+    })
+    .from(lineups)
+    .innerJoin(matches, eq(lineups.matchId, matches.id))
+    .where(and(eq(lineups.teamId, teamId), inArray(lineups.status, ["approved", "locked"])))
+    .orderBy(desc(matches.kickoffAt))
+    .limit(12);
+
+  const [statRows, tStatRows] = await Promise.all([
+    db.select().from(playerStatistics).where(eq(playerStatistics.teamId, teamId)),
+    db.select().from(teamStatistics).where(eq(teamStatistics.teamId, teamId)),
+  ]);
+  const strength = computeTeamStrength(sumTeamStrengthInputs(tStatRows));
+
+  const counts = new Map<string, number>();
+  for (const l of luRows) counts.set(l.formation, (counts.get(l.formation) ?? 0) + 1);
+  const formationUse = Array.from(counts.entries())
+    .map(([formation, count]) => ({ formation, count }))
+    .sort((a, b) => b.count - a.count);
+
+  const latest = luRows[0];
+  if (!latest) return { latest: null, formationUse, strength, totalLineups: 0 };
+
+  const lpRows = await db
+    .select({
+      slotIndex: lineupPlayers.slotIndex,
+      slotType: lineupPlayers.slotType,
+      positionLabel: lineupPlayers.positionLabel,
+      pitchX: lineupPlayers.pitchX,
+      pitchY: lineupPlayers.pitchY,
+      jerseyNumber: lineupPlayers.jerseyNumber,
+      isCaptain: lineupPlayers.isCaptain,
+      isGoalkeeper: lineupPlayers.isGoalkeeper,
+      playerId: lineupPlayers.playerId,
+      fullName: players.fullName,
+      publicId: players.publicId,
+      primaryPosition: players.primaryPosition,
+      photoUrl: players.photoUrl,
+    })
+    .from(lineupPlayers)
+    .innerJoin(players, eq(lineupPlayers.playerId, players.id))
+    .where(and(eq(lineupPlayers.lineupId, latest.id), eq(lineupPlayers.slotType, "starter")))
+    .orderBy(asc(lineupPlayers.slotIndex));
+
+  const starters = lpRows.map((p) => {
+    const stats = sumRatingInputs(statRows.filter((r) => r.playerId === p.playerId));
+    return {
+      ...p,
+      rating: computeRating(stats, roleGroupFromLabel(p.positionLabel || p.primaryPosition)),
+      goals: stats.goals,
+      assists: stats.assists,
+      appearances: stats.appearances,
+      motmAwards: stats.motmAwards,
+    };
+  });
+
+  return {
+    latest: { matchId: latest.matchId, formation: latest.formation, starters },
+    formationUse,
+    strength,
+    totalLineups: luRows.length,
+  };
+}
+
+/** Everything the Compare page needs for two teams. */
+export async function getTeamComparison(teamAId: number, teamBId: number) {
+  const [tStats, metRows] = await Promise.all([
+    db.select().from(teamStatistics).where(inArray(teamStatistics.teamId, [teamAId, teamBId])),
+    db
+      .select({
+        id: matches.id,
+        kickoffAt: matches.kickoffAt,
+        homeTeamId: matches.homeTeamId,
+        awayTeamId: matches.awayTeamId,
+        homeScore: matches.homeScore,
+        awayScore: matches.awayScore,
+      })
+      .from(matches)
+      .where(
+        and(
+          eq(matches.status, "full_time"),
+          or(
+            and(eq(matches.homeTeamId, teamAId), eq(matches.awayTeamId, teamBId)),
+            and(eq(matches.homeTeamId, teamBId), eq(matches.awayTeamId, teamAId))
+          )
+        )
+      )
+      .orderBy(desc(matches.kickoffAt))
+      .limit(20),
+  ]);
+
+  const totals = (id: number) => sumTeamStrengthInputs(tStats.filter((r) => r.teamId === id));
+  const aTotals = totals(teamAId);
+  const bTotals = totals(teamBId);
+
+  let aWins = 0;
+  let bWins = 0;
+  let draws = 0;
+  let aGoals = 0;
+  let bGoals = 0;
+  for (const m of metRows) {
+    const aIsHome = m.homeTeamId === teamAId;
+    const ag = aIsHome ? m.homeScore : m.awayScore;
+    const bg = aIsHome ? m.awayScore : m.homeScore;
+    aGoals += ag;
+    bGoals += bg;
+    if (ag > bg) aWins++;
+    else if (bg > ag) bWins++;
+    else draws++;
+  }
+
+  return {
+    a: { totals: aTotals, strength: computeTeamStrength(aTotals) },
+    b: { totals: bTotals, strength: computeTeamStrength(bTotals) },
+    meetings: metRows,
+    summary: { aWins, bWins, draws, aGoals, bGoals, played: metRows.length },
+  };
 }

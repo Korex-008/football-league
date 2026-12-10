@@ -16,6 +16,8 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { TeamBadge } from "@/components/ui/TeamBadge";
 import { SamplePill, WorkflowBadge } from "@/components/ui/StatusBadge";
 import { QrCodeButton, ShareButton } from "@/components/ui/ShareAndQr";
+import { PlayerCard } from "@/components/ui/PlayerCard";
+import { Tilt } from "@/components/motion/Tilt";
 
 export const dynamic = "force-dynamic";
 
@@ -146,6 +148,7 @@ export default async function PlayerProfilePage({
 
           <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-5">
+              <div className="hidden">
               {player.photoUrl ? (
                 <img
                   src={player.photoUrl}
@@ -165,6 +168,7 @@ export default async function PlayerProfilePage({
                   </span>
                 </div>
               )}
+              </div>
 
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -198,6 +202,28 @@ export default async function PlayerProfilePage({
                   </Link>
                 )}
               </div>
+            </div>
+
+            <div className="mx-auto shrink-0 sm:mx-0">
+              <Tilt>
+                <PlayerCard
+                  name={player.fullName}
+                  position={player.primaryPosition}
+                  jerseyNumber={currentMem?.jerseyNumber ?? null}
+                  photoUrl={player.photoUrl}
+                  teamName={currentMem?.teamName.replace(" (Sample)", "")}
+                  teamColor={accent}
+                  stats={[
+                    { label: "Apps", value: totals.appearances },
+                    { label: "Goals", value: totals.goals },
+                    { label: "Assists", value: totals.assists },
+                    { label: "MOTM", value: totals.motmAwards },
+                  ]}
+                />
+              </Tilt>
+              <p className="mx-auto mt-3 max-w-[260px] text-center text-[11px] text-slate-300">
+                Numbers on the card come from verified match records.
+              </p>
             </div>
           </div>
         </div>
