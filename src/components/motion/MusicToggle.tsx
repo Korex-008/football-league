@@ -1,23 +1,23 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Music, VolumeX } from "lucide-react";
+import { Music, VolumeX, Headphones, X } from "lucide-react";
 import { ambientMusic } from "@/lib/ambient-music";
+import { SONG, SONG_EMBED_URL } from "@/lib/song";
 
 const PREF_KEY = "ufl_music";
-const SEEN_KEY = "ufl_music_seen";
 
 /**
- * Floating music button. Browsers never allow sound to start by itself, so the
- * visitor taps once; after that their choice is remembered and the music resumes
- * on their next tap anywhere on the page.
+ * Small floating music pill. Browsers never allow sound to start by itself, so the
+ * visitor taps it once; their choice is then remembered and the music resumes on
+ * their next tap anywhere on the page.
  */
-export function MusicToggle({ competitionName }: { competitionName: string }) {
+export function MusicToggle() {
   const [supported, setSupported] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [pending, setPending] = useState(false); // wants music, waiting for a first tap
   const [hint, setHint] = useState(false);
-  const [welcome, setWelcome] = useState(false); // first-visit full-screen welcome
+  const [songOpen, setSongOpen] = useState(false);
 
   const turnOn = useCallback(async () => {
     const ok = await ambientMusic.start();
@@ -69,13 +69,9 @@ export function MusicToggle({ competitionName }: { competitionName: string }) {
         window.removeEventListener("keydown", start, true);
       };
     } else if (pref === null) {
-      let seen: string | null = null;
-      try {
-        seen = localStorage.getItem(SEEN_KEY);
-      } catch {
-        /* ignore */
-      }
-      if (seen !== "1") setWelcome(true);
+      setHint(true);
+      const t = setTimeout(() => setHint(false), 7000);
+      cleanup = () => clearTimeout(t);
     }
 
     const onVisibility = () => ambientMusic.setHidden(document.hidden);
@@ -86,114 +82,84 @@ export function MusicToggle({ competitionName }: { competitionName: string }) {
     };
   }, [turnOn]);
 
-  const markSeen = () => {
-    try {
-      localStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      /* ignore */
-    }
-  };
-  const enterWithMusic = () => {
-    markSeen();
-    setWelcome(false);
-    void turnOn();
-  };
-  const continueQuiet = useCallback(() => {
-    try {
-      localStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      /* ignore */
-    }
-    setWelcome(false);
-    turnOff();
-  }, [turnOff]);
-
   useEffect(() => {
-    if (!welcome) return;
+    if (!songOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") continueQuiet();
+      if (e.key === "Escape") setSongOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [welcome, continueQuiet]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [songOpen]);
+
+  const toggleSong = () => {
+    setHint(false);
+    if (!songOpen) {
+      // Never let our own music and the song play over each other
+      ambientMusic.stop();
+      setPlaying(false);
+      setPending(false);
+    }
+    setSongOpen((v) => !v);
+  };
 
   if (!supported) return null;
 
   return (
-    <>
-      {welcome && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Welcome"
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-slate-950 px-6 text-center text-white"
-        >
-          <div className="pitch-stripes pitch-stripes-pan pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="beam left-[-8%]" aria-hidden="true" />
-          <div className="beam beam-b right-[-8%]" aria-hidden="true" />
-          <div
-            className="pointer-events-none absolute inset-0"
-            aria-hidden="true"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(15,89,56,0.5) 0%, rgba(8,18,29,0.96) 80%)",
-            }}
-          />
-          <div className="relative max-w-md">
-            <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-300/10 px-3.5 py-1.5 text-xs font-semibold text-amber-200">
-              <Music className="h-3.5 w-3.5" /> Best with sound
-            </p>
-            <p
-              className="animate-rise mt-5 font-display text-6xl font-extrabold uppercase leading-[0.88] sm:text-8xl"
-              style={{ animationDelay: "120ms" }}
-            >
-              {competitionName}
-            </p>
-            <p
-              className="animate-rise mx-auto mt-5 max-w-xs text-base text-slate-300"
-              style={{ animationDelay: "240ms" }}
-            >
-              Step into match day. Live scores, tables and fan polls, with soft stadium music.
-            </p>
-            <div className="animate-rise mt-9 flex flex-col items-center gap-3" style={{ animationDelay: "360ms" }}>
-              <button
-                type="button"
-                onClick={enterWithMusic}
-                autoFocus
-                className="inline-flex w-full max-w-xs items-center justify-center gap-2.5 rounded-xl bg-amber-300 px-6 py-4 text-base font-bold text-slate-950 shadow-2xl shadow-amber-300/20 transition hover:bg-amber-200"
-              >
-                <Music className="h-5 w-5" /> Enter with music
-              </button>
-              <button
-                type="button"
-                onClick={continueQuiet}
-                className="px-4 py-2 text-sm font-semibold text-slate-300 underline-offset-4 hover:text-white hover:underline"
-              >
-                Continue without music
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
     <div
       className="no-print fixed right-4 z-[65] flex items-center gap-2"
       style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
     >
-      {hint && !playing && (
+      {songOpen && (
+        <div className="animate-unfold absolute bottom-full right-0 mb-3 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-white/15 bg-slate-950/95 p-3 shadow-2xl backdrop-blur-md">
+          <div className="mb-2 flex items-center justify-between gap-2 px-1">
+            <p className="min-w-0 truncate text-xs font-semibold text-amber-200">
+              {SONG.title} · {SONG.artists}
+            </p>
+            <button
+              type="button"
+              onClick={() => setSongOpen(false)}
+              aria-label="Close the song player"
+              className="rounded-full p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <iframe
+            title={`${SONG.title} on Spotify`}
+            src={SONG_EMBED_URL}
+            width="100%"
+            height="80"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            className="block rounded-xl border-0"
+          />
+          <p className="mt-2 px-1 text-[10px] text-slate-500">Tap play in the player. Full song with Spotify login, otherwise a preview.</p>
+        </div>
+      )}
+      {hint && !playing && !songOpen && (
         <span className="animate-rise rounded-full bg-slate-950/90 px-3 py-1.5 text-xs font-semibold text-amber-200 shadow-lg ring-1 ring-white/15">
           Tap for soft music
         </span>
       )}
       <button
         type="button"
+        onClick={toggleSong}
+        aria-pressed={songOpen}
+        aria-label={`${songOpen ? "Close" : "Open"} the ${SONG.title} song player`}
+        title={`${SONG.title} by ${SONG.artists}`}
+        className={`flex h-12 w-12 items-center justify-center rounded-full border shadow-xl backdrop-blur-md transition ${
+          songOpen
+            ? "border-amber-300/60 bg-amber-300 text-slate-950"
+            : "border-white/15 bg-slate-950/85 text-slate-300 hover:text-white"
+        }`}
+      >
+        <Headphones className="h-5 w-5" />
+      </button>
+      <button
+        type="button"
         onClick={() => {
           setHint(false);
+          setSongOpen(false);
           if (playing) turnOff();
           else void turnOn();
         }}
@@ -223,6 +189,5 @@ export function MusicToggle({ competitionName }: { competitionName: string }) {
         <span className="text-xs font-bold">{playing ? "Music on" : pending ? "Tap to play" : "Music off"}</span>
       </button>
     </div>
-    </>
   );
 }
